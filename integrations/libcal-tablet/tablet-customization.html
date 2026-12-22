@@ -1,0 +1,3505 @@
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Space Display">
+
+<style>
+
+/* ===============================
+   Offcanvas layout
+================================ */
+#offcanvas-space-info .offcanvas-body {
+  max-height: calc(100vh - 4.5rem);
+  overflow-y: auto;
+}
+
+#offcanvas-space-info .offcanvas-body > .row,
+#offcanvas-space-info .s-lc-space-description {
+  padding-left: 1rem;
+}
+
+
+/* ===============================
+   Hide buttons / messages
+================================ */
+html.spaces-hide-native-controls #s-lc-checkin-message,
+html.spaces-hide-native-controls #s-lc-check-in-btn,
+html.spaces-hide-native-controls #s-lc-check-out-btn {
+  display: none !important;
+}
+
+
+/* ===============================
+   Upcoming booking styling
+================================ */
+.s-lc-upcoming-bookings-header,
+.s-lc-upcoming-bookings .s-lc-upcoming-booking {
+  font-size: 36px !important;
+  color: #000;
+}
+
+
+/* ==========================================================
+   STATUS DISPLAY - LEFT PANEL
+========================================================== */
+
+.s-lc-space-primary-in-use {
+  display: flex !important;
+
+  /*
+   * IMPORTANT:
+   * LibCal's status block and our advisory
+   * are now separate vertical items.
+   */
+  flex-direction: column !important;
+
+  align-items: stretch !important;
+  justify-content: center !important;
+
+  text-align: center;
+
+  padding: 18px 18px !important;
+
+  box-sizing: border-box !important;
+
+  /*
+   * Prevent child content from expanding
+   * the red panel beyond its own width.
+   */
+  min-width: 0 !important;
+}
+
+
+/*
+ * This contains LibCal's original:
+ *
+ * IN USE
+ * UNTIL 8:00PM
+ *
+ * We leave that content alone.
+ */
+.s-lc-space-primary-in-use .s-lc-space-tint-internal {
+  display: block !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  box-sizing: border-box !important;
+
+  flex: 0 0 auto !important;
+}
+
+
+.s-lc-status-display {
+  font-size: 56px !important;
+}
+
+
+.s-lc-status-until-date {
+  font-size: 40px !important;
+}
+
+
+/* ==========================================================
+   END-OF-DAY NOTICE
+========================================================== */
+
+#spaces-closing-note {
+
+  /*
+   * It is now its OWN flex item underneath
+   * LibCal's status area.
+   */
+
+  display: block;
+
+  width: 100%;
+  max-width: 650px;
+
+  /*
+   * Very important on old Safari.
+   */
+  box-sizing: border-box !important;
+
+  flex: 0 0 auto;
+
+  margin: 18px auto 0 auto;
+
+  padding: 14px 18px;
+
+  background: #fff8d8;
+
+  border: 4px solid #d99b00;
+  border-left-width: 9px;
+
+  border-radius: 12px;
+
+  color: #111;
+
+  text-align: center;
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.18);
+
+  /*
+   * Never allow text to determine
+   * the width of the box.
+   */
+  white-space: normal !important;
+
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+
+  min-width: 0;
+}
+
+
+#spaces-closing-note-title {
+  display: block;
+
+  margin: 0 0 7px 0;
+
+  padding: 0;
+
+  font-size: 27px;
+  font-weight: 800;
+
+  line-height: 1.2;
+
+  white-space: normal;
+}
+
+
+#spaces-closing-note-message {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  font-size: 20px;
+  line-height: 1.3;
+
+  white-space: normal;
+}
+
+
+#spaces-closing-note-message strong {
+  font-weight: 800;
+}
+
+
+/* ==========================================================
+   NARROWER TABLET LAYOUT
+========================================================== */
+
+@media screen and (max-width: 900px) {
+
+  .s-lc-space-primary-in-use {
+    padding: 14px !important;
+  }
+
+
+  .s-lc-status-display {
+    font-size: 48px !important;
+  }
+
+
+  .s-lc-status-until-date {
+    font-size: 34px !important;
+  }
+
+
+  #spaces-closing-note {
+    width: 100%;
+
+    margin-top: 14px;
+
+    padding: 12px 14px;
+
+    border-left-width: 8px;
+  }
+
+
+  #spaces-closing-note-title {
+    font-size: 23px;
+  }
+
+
+  #spaces-closing-note-message {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+}
+
+
+/* ==========================================================
+   VERY NARROW PANELS
+========================================================== */
+
+@media screen and (max-width: 600px) {
+
+  .s-lc-space-primary-in-use {
+    padding: 10px !important;
+  }
+
+
+  .s-lc-status-display {
+    font-size: 42px !important;
+  }
+
+
+  .s-lc-status-until-date {
+    font-size: 30px !important;
+  }
+
+
+  #spaces-closing-note {
+    margin-top: 10px;
+
+    padding: 10px 12px;
+  }
+
+
+  #spaces-closing-note-title {
+    font-size: 21px;
+  }
+
+
+  #spaces-closing-note-message {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+}
+
+
+/* ==========================================================
+   RIGHT PANEL
+========================================================== */
+
+.s-lc-space-secondary-in-use {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+
+.s-lc-space-secondary-in-use .s-lc-space-tint-internal {
+  margin: auto 0;
+}
+
+
+.s-lc-status-upcoming-booking-detail {
+  font-size: 56px !important;
+  font-weight: 600;
+}
+
+
+.s-lc-space-name {
+  font-size: 48px !important;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.s-lc-space-primary-available {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.s-lc-space-primary-available .s-lc-space-tint-internal {
+  text-align: center;
+}
+
+
+/* ==========================================================
+   CUSTOM RESERVATION IMAGE
+========================================================== */
+
+.s-lc-space-secondary-available .row {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+}
+
+
+.s-lc-space-secondary-available .row .col:first-child {
+  display: none;
+}
+
+
+.s-lc-space-secondary-available .row .col-5 {
+  flex: 0 0 100%;
+
+  width: 100%;
+  max-width: 100%;
+}
+
+
+.s-lc-space-qrcode {
+  display: flex !important;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  background: transparent !important;
+}
+
+
+.s-lc-space-qrcode canvas {
+  display: none !important;
+}
+
+
+.s-lc-space-qrcode .spaces-custom-reservation-image {
+  display: block;
+
+  width: 100%;
+  max-width: 300px;
+
+  height: auto;
+  max-height: 300px;
+
+  margin: 0 auto;
+
+  object-fit: contain;
+}
+
+
+/* ==========================================================
+   END-OF-BOOKING WARNING
+========================================================== */
+
+#spaces-end-warning {
+  position: fixed;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  z-index: 99999;
+
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  background:
+    rgba(0, 0, 0, 0.72);
+
+  padding: 2rem;
+
+  box-sizing: border-box;
+}
+
+
+#spaces-end-warning.show {
+  display: flex;
+}
+
+
+#spaces-end-warning-box {
+  width: 92%;
+  max-width: 900px;
+
+  box-sizing: border-box;
+
+  background: #fff;
+
+  color: #111;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.35);
+
+  padding: 2rem 2.25rem;
+
+  text-align: center;
+
+  border: 8px solid #d32f2f;
+}
+
+
+#spaces-end-warning-title {
+  font-size: 54px;
+  font-weight: 800;
+
+  line-height: 1.1;
+
+  margin-bottom: 1rem;
+}
+
+
+#spaces-end-warning-message {
+  font-size: 34px;
+
+  line-height: 1.25;
+
+  margin-bottom: 1.5rem;
+}
+
+
+#spaces-end-warning-minutes {
+  font-size: 72px;
+  font-weight: 800;
+
+  line-height: 1;
+
+  margin-bottom: 1.25rem;
+}
+
+
+#spaces-end-warning-close {
+  font-size: 28px;
+
+  padding: .8rem 1.4rem;
+
+  border: 0;
+
+  border-radius: 12px;
+
+  background: #111;
+
+  color: #fff;
+
+  cursor: pointer;
+}
+
+
+/* ==========================================================
+   BOTTOM WARNING BANNER
+========================================================== */
+
+#spaces-end-banner {
+  position: fixed;
+
+  left: 50%;
+  bottom: 22px;
+
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+
+  z-index: 99998;
+
+  display: none;
+
+  width: auto;
+  max-width: 92%;
+
+  box-sizing: border-box;
+
+  background: #111;
+
+  color: #fff;
+
+  padding: 1rem 1.4rem;
+
+  border-radius: 14px;
+
+  font-size: 28px;
+  font-weight: 700;
+
+  text-align: center;
+
+  box-shadow:
+    0 8px 24px rgba(0,0,0,.3);
+}
+
+
+#spaces-end-banner.show {
+  display: block;
+}
+
+
+/* ==========================================================
+   URGENT WARNING
+========================================================== */
+
+#spaces-end-warning.urgent #spaces-end-warning-box {
+  border-color: #b00020;
+
+  -webkit-animation:
+    spacesPulse 1s infinite;
+
+  animation:
+    spacesPulse 1s infinite;
+}
+
+
+@-webkit-keyframes spacesPulse {
+
+  0% {
+    -webkit-transform: scale(1);
+  }
+
+  50% {
+    -webkit-transform: scale(1.02);
+  }
+
+  100% {
+    -webkit-transform: scale(1);
+  }
+
+}
+
+
+@keyframes spacesPulse {
+
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.02);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+
+}
+
+
+/* ==========================================================
+   MANUAL OVERTIME ALERT - INFORMATION DESK
+========================================================== */
+
+#spaces-overtime-alert {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+#spaces-overtime-alert.show {
+  display: flex;
+}
+
+#spaces-overtime-alert-box {
+  width: 92%;
+  max-width: 900px;
+  box-sizing: border-box;
+  padding: 2.5rem 2.25rem;
+  background: #fff;
+  color: #111;
+  border: 8px solid #b00020;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+#spaces-overtime-alert-icon {
+  margin-bottom: 0.75rem;
+  font-size: 78px;
+  line-height: 1;
+}
+
+#spaces-overtime-alert-title {
+  margin-bottom: 1rem;
+  font-size: 58px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #b00020;
+}
+
+#spaces-overtime-alert-message {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+#spaces-overtime-alert-message strong {
+  font-weight: 800;
+}
+
+@media screen and (max-width: 900px) {
+  #spaces-overtime-alert-title {
+    font-size: 48px;
+  }
+
+  #spaces-overtime-alert-message {
+    font-size: 30px;
+  }
+
+  #spaces-overtime-alert-icon {
+    font-size: 68px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #spaces-overtime-alert-box {
+    padding: 1.75rem 1.5rem;
+  }
+
+  #spaces-overtime-alert-title {
+    font-size: 40px;
+  }
+
+  #spaces-overtime-alert-message {
+    font-size: 25px;
+  }
+
+  #spaces-overtime-alert-icon {
+    font-size: 58px;
+  }
+}
+
+/* Custom staff messages — below the existing reservation alert layers. */
+#spaces-tablet-message {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 99997; display: none;
+  align-items: center; justify-content: center;
+  box-sizing: border-box; padding: 20px;
+  background: rgba(0,0,0,0.78);
+}
+#spaces-tablet-message.show { display: -webkit-flex; display: flex; }
+#spaces-tablet-message-box {
+  width: 92%; max-width: 900px; max-height: 94%; overflow: auto;
+  box-sizing: border-box; padding: 30px 24px;
+  background: #fff; color: #111; border: 8px solid #185a98;
+  border-radius: 20px; text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+#spaces-tablet-message-title {
+  font-size: 44px; font-weight: 800; line-height: 1.15;
+  color: #164d83; margin-bottom: 22px;
+}
+#spaces-tablet-message-text {
+  font-size: 34px; line-height: 1.3; font-weight: 600;
+  white-space: pre-wrap; word-wrap: break-word; overflow-wrap: break-word;
+}
+#spaces-tablet-message-ack {
+  background: #185a98; color: #fff; border: 2px solid #164d83;
+  border-radius: 10px; padding: 14px 32px; font-size: 25px;
+  font-weight: 700; margin: 24px auto 0; cursor: pointer;
+}
+#spaces-tablet-message-ack:disabled { opacity: 0.65; }
+#spaces-tablet-message-ack:focus { outline: 3px solid #111; outline-offset: 3px; }
+#spaces-tablet-message-feedback { font-size: 17px; line-height: 1.3; margin-top: 8px; }
+@media screen and (max-width: 900px) {
+  #spaces-tablet-message-title { font-size: 36px; }
+  #spaces-tablet-message-text { font-size: 28px; }
+}
+@media screen and (max-width: 600px) {
+  #spaces-tablet-message-box { padding: 20px 14px; }
+  #spaces-tablet-message-title { font-size: 28px; }
+  #spaces-tablet-message-text { font-size: 22px; }
+  #spaces-tablet-message-ack { font-size: 20px; }
+}
+
+</style>
+
+
+<script>
+/* ==========================================================
+   CONFIGURATION — edit this block before pasting into LibCal.
+   All values here are visible in the tablet page source.
+   Do not put LibCal API, OAuth, session or email secrets here.
+========================================================== */
+window.SpacesTabletConfig = {
+  dashboardUrl: "",      // e.g. https://your-dashboard.onrender.com
+  tabletToken: "",       // Per-space 64-character hex polling credential
+  // If one customization is shared across tablets, an optional map:
+  tabletTokens: {},      // e.g. {"12345": "<unique token for space 12345>"}
+  hideNativeControls: false,
+  softRefreshEnabled: false, // enable only after testing your LibCal display
+  softRefreshMs: 15000,
+  warningMinutes: [10, 5, 2], // [] disables automatic warnings
+  customImageUrl: "",   // blank preserves LibCal's reservation QR codes
+  customImageAlt: "Reservation information",
+  displayTitle: "Space Display",
+  messageTitle: "Message from library staff",
+  overtimeMessage: "Your reservation has ended. Please gather your belongings and leave the space promptly.",
+  alertPollMs: 3000,
+  alertDisplayMs: 20000,
+  // Optional weekly schedules, using local tablet time. 0=Sun, 1=Mon ... 6=Sat.
+  // e.g. 1: { end: "20:00", notice: "The library closes at 8:30 PM." }
+  closingSchedule: {},
+  closingReminder: "Please gather your belongings and leave promptly when your reservation ends."
+};
+(function () {
+  if (window.__SpacesTabletInitialized) return;
+  window.__SpacesTabletInitialized = true;
+  var tabletConfig = window.SpacesTabletConfig;
+  function htmlText(value) {
+    return String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function tabletCredential(id) {
+    return (Object.prototype.hasOwnProperty.call(tabletConfig.tabletTokens, id) ?
+      tabletConfig.tabletTokens[id] : tabletConfig.tabletToken) || "";
+  }
+  function validCredential(id) { return /^[a-f0-9]{64}$/i.test(tabletCredential(id)); }
+  if (tabletConfig.hideNativeControls) {
+    document.documentElement.className += " spaces-hide-native-controls";
+  }
+
+
+/* ==========================================================
+   IPAD / SAFARI AUDIO MANAGER
+
+   IMPORTANT:
+   Safari on iPad requires sound to be enabled by a user
+   interaction. This creates ONE AudioContext, unlocks it when
+   the display is opened, and keeps that same context alive.
+
+   DO NOT restore the old location.reload() timer. A full page
+   reload destroys the unlocked audio session and Safari will
+   block remote sounds again until the screen is tapped.
+========================================================== */
+
+if (!window.SpacesAudio) {
+
+window.SpacesAudio = (function () {
+
+  var audioContext = null;
+
+
+  function getContext() {
+
+    if (!audioContext) {
+
+      var AudioCtx =
+        window.AudioContext ||
+        window.webkitAudioContext;
+
+
+      if (!AudioCtx) {
+        return null;
+      }
+
+
+      try {
+
+        audioContext =
+          new AudioCtx();
+
+      }
+      catch (e) {
+
+        console.log(
+          'Unable to create audio context:',
+          e
+        );
+
+        return null;
+
+      }
+
+    }
+
+
+    return audioContext;
+
+  }
+
+
+  function isReady() {
+
+    if (!audioContext) {
+      return false;
+    }
+
+
+    /*
+     * Older Safari versions may not expose state reliably.
+     * If state is unavailable, the successful creation and
+     * user-triggered test tone are treated as sufficient.
+     */
+    if (
+      typeof audioContext.state ===
+      'undefined'
+    ) {
+      return true;
+    }
+
+
+    return (
+      audioContext.state === 'running'
+    );
+
+  }
+
+
+  function playToneNow(
+    ctx,
+    frequency,
+    durationMs,
+    volume,
+    waveType
+  ) {
+
+    try {
+
+      var osc =
+        ctx.createOscillator();
+
+
+      var gain =
+        ctx.createGain();
+
+
+      osc.type =
+        waveType || 'sine';
+
+
+      osc.frequency.value =
+        frequency;
+
+
+      gain.gain.value =
+        volume;
+
+
+      osc.connect(
+        gain
+      );
+
+
+      gain.connect(
+        ctx.destination
+      );
+
+
+      var startTime =
+        ctx.currentTime;
+
+
+      osc.start(
+        startTime
+      );
+
+
+      osc.stop(
+        startTime +
+        (
+          durationMs /
+          1000
+        )
+      );
+
+
+      setTimeout(
+        function () {
+
+          try {
+            osc.disconnect();
+          }
+          catch (e) {}
+
+
+          try {
+            gain.disconnect();
+          }
+          catch (e) {}
+
+        },
+        durationMs + 150
+      );
+
+
+      return true;
+
+    }
+    catch (e) {
+
+      console.log(
+        'Audio tone failed:',
+        e
+      );
+
+      return false;
+
+    }
+
+  }
+
+
+  function tone(
+    frequency,
+    durationMs,
+    volume,
+    waveType
+  ) {
+
+    var ctx =
+      getContext();
+
+
+    if (!ctx) {
+      return false;
+    }
+
+
+    /*
+     * After the initial user unlock, Safari may occasionally
+     * suspend an AudioContext. Ask it to resume before playing.
+     */
+    if (
+      typeof ctx.state !== 'undefined' &&
+      ctx.state === 'suspended' &&
+      ctx.resume
+    ) {
+
+      try {
+        ctx.resume();
+      }
+      catch (e) {}
+
+    }
+
+
+    if (
+      typeof ctx.state !== 'undefined' &&
+      ctx.state !== 'running'
+    ) {
+
+      console.log(
+        'Audio context is not running:',
+        ctx.state
+      );
+
+      return false;
+
+    }
+
+
+    return playToneNow(
+      ctx,
+      frequency,
+      durationMs,
+      volume,
+      waveType
+    );
+
+  }
+
+
+  function unlock(
+    callback
+  ) {
+
+    var ctx =
+      getContext();
+
+
+    if (!ctx) {
+
+      if (callback) {
+        callback(false);
+      }
+
+      return;
+
+    }
+
+
+    try {
+
+      /*
+       * This function is called directly by the Enable Sound
+       * button. resume() therefore occurs inside a user gesture.
+       */
+      if (
+        ctx.resume
+      ) {
+
+        try {
+          ctx.resume();
+        }
+        catch (e) {}
+
+      }
+
+
+      /*
+       * Play a short audible confirmation tone immediately.
+       * This also fully unlocks Web Audio on older iOS Safari.
+       */
+      playToneNow(
+        ctx,
+        660,
+        180,
+        0.12,
+        'sine'
+      );
+
+
+      setTimeout(
+        function () {
+
+          if (callback) {
+            callback(
+              isReady()
+            );
+          }
+
+        },
+        350
+      );
+
+    }
+    catch (e) {
+
+      console.log(
+        'Audio unlock failed:',
+        e
+      );
+
+
+      if (callback) {
+        callback(false);
+      }
+
+    }
+
+  }
+
+
+  return {
+
+    unlock: unlock,
+    tone: tone,
+    isReady: isReady
+
+  };
+
+})();
+
+}
+
+
+
+/* ==========================================================
+   TAP ONCE TO ENABLE SOUND
+========================================================== */
+
+(function () {
+
+  function createAudioUnlockScreen() {
+
+    /*
+     * If LibCal/Springshare executes the custom script again
+     * without actually reloading the page, do NOT ask for
+     * sound permission again. Keep using the AudioContext that
+     * was already unlocked by the user's first tap.
+     */
+    if (
+      window.__spacesAudioUnlocked === true
+    ) {
+      return;
+    }
+
+
+    if (
+      window.SpacesAudio &&
+      window.SpacesAudio.isReady &&
+      window.SpacesAudio.isReady()
+    ) {
+
+      window.__spacesAudioUnlocked =
+        true;
+
+      return;
+
+    }
+
+
+    if (
+      document.getElementById(
+        'spaces-audio-unlock'
+      )
+    ) {
+      return;
+    }
+
+
+    var overlay =
+      document.createElement(
+        'div'
+      );
+
+
+    overlay.id =
+      'spaces-audio-unlock';
+
+
+    overlay.style.position =
+      'fixed';
+
+    overlay.style.top =
+      '0';
+
+    overlay.style.right =
+      '0';
+
+    overlay.style.bottom =
+      '0';
+
+    overlay.style.left =
+      '0';
+
+    overlay.style.zIndex =
+      '200000';
+
+    overlay.style.background =
+      '#ffffff';
+
+    overlay.style.display =
+      'flex';
+
+    overlay.style.alignItems =
+      'center';
+
+    overlay.style.justifyContent =
+      'center';
+
+    overlay.style.textAlign =
+      'center';
+
+    overlay.style.padding =
+      '30px';
+
+    overlay.style.boxSizing =
+      'border-box';
+
+
+    overlay.innerHTML =
+      '<div>' +
+
+        '<div style="' +
+          'font-size:52px;' +
+          'font-weight:800;' +
+          'line-height:1.1;' +
+          'margin-bottom:20px;' +
+        '">' +
+
+          htmlText(tabletConfig.displayTitle) +
+
+        '</div>' +
+
+        '<div style="' +
+          'font-size:28px;' +
+          'line-height:1.3;' +
+          'margin-bottom:30px;' +
+        '">' +
+
+          'Tap below once to enable reservation alert sounds.' +
+
+        '</div>' +
+
+        '<button ' +
+          'id="spaces-enable-audio-button" ' +
+          'type="button" ' +
+          'style="' +
+            'font-size:32px;' +
+            'font-weight:700;' +
+            'padding:22px 35px;' +
+            'border:0;' +
+            'border-radius:14px;' +
+            'background:#111;' +
+            'color:#fff;' +
+            'cursor:pointer;' +
+          '">' +
+
+          'Enable Sound' +
+
+        '</button>' +
+
+        '<div ' +
+          'id="spaces-audio-status" ' +
+          'style="' +
+            'min-height:30px;' +
+            'font-size:22px;' +
+            'margin-top:20px;' +
+          '">' +
+        '</div>' +
+
+      '</div>';
+
+
+    document.body.appendChild(
+      overlay
+    );
+
+
+    var button =
+      document.getElementById(
+        'spaces-enable-audio-button'
+      );
+
+
+    var status =
+      document.getElementById(
+        'spaces-audio-status'
+      );
+
+
+    button.onclick =
+      function () {
+
+        status.innerHTML =
+          'Enabling sound...';
+
+
+        window.SpacesAudio.unlock(
+          function (success) {
+
+            if (success) {
+
+              /*
+               * Remember the unlock for the lifetime of this
+               * actual page. This survives LibCal re-running
+               * the custom JavaScript, but intentionally does
+               * NOT pretend audio is unlocked after a true
+               * browser reload.
+               */
+              window.__spacesAudioUnlocked =
+                true;
+
+
+              status.innerHTML =
+                'Sound enabled.';
+
+
+              setTimeout(
+                function () {
+
+                  if (
+                    overlay &&
+                    overlay.parentNode
+                  ) {
+
+                    overlay.parentNode.removeChild(
+                      overlay
+                    );
+
+                  }
+
+                },
+                500
+              );
+
+            }
+            else {
+
+              status.innerHTML =
+                'Sound is still blocked. Tap Enable Sound again.';
+
+            }
+
+          }
+        );
+
+      };
+
+  }
+
+
+  if (
+    document.readyState ===
+    'loading'
+  ) {
+
+    document.addEventListener(
+      'DOMContentLoaded',
+      createAudioUnlockScreen
+    );
+
+  }
+  else {
+
+    createAudioUnlockScreen();
+
+  }
+
+})();
+
+
+
+
+/* ==========================================================
+   LIBCAL SOFT REFRESH
+
+   IMPORTANT:
+   We DO NOT reload the browser page.
+
+   Instead, every 15 seconds we fetch a fresh copy of the
+   current LibCal tablet page and copy only the live status
+   and upcoming-booking sections into the existing page.
+
+   This means:
+   - new reservations appear automatically
+   - Available / Upcoming / In Use changes automatically
+   - the Safari audio session stays alive
+   - the overtime chime remains unlocked
+========================================================== */
+
+(function () {
+
+  if (!tabletConfig.softRefreshEnabled) return;
+  var SOFT_REFRESH_MS = Math.max(15000, Number(tabletConfig.softRefreshMs) || 15000);
+
+
+  var refreshInProgress =
+    false;
+
+
+  function getFreshPageUrl() {
+
+    var base =
+      window.location.href.split('#')[0];
+
+
+    var separator =
+      base.indexOf('?') === -1
+        ? '?'
+        : '&';
+
+
+    return (
+      base +
+      separator +
+      '_spaces_soft_refresh=' +
+      new Date().getTime()
+    );
+
+  }
+
+
+  function copySection(
+    freshDocument,
+    selector
+  ) {
+
+    var current =
+      document.querySelector(
+        selector
+      );
+
+
+    var fresh =
+      freshDocument.querySelector(
+        selector
+      );
+
+
+    if (
+      !current ||
+      !fresh
+    ) {
+
+      return false;
+
+    }
+
+
+    /*
+     * Copy both the classes and the contents.
+     * LibCal changes classes depending on whether
+     * the pod is Available / Upcoming / In Use.
+     */
+    current.className =
+      fresh.className;
+
+
+    current.innerHTML =
+      fresh.innerHTML;
+
+
+    return true;
+
+  }
+
+
+  function refreshLibCalDisplay() {
+
+    if (
+      refreshInProgress
+    ) {
+
+      return;
+
+    }
+
+
+    refreshInProgress =
+      true;
+
+
+    fetch(
+      getFreshPageUrl(),
+      {
+        cache: 'no-store',
+        credentials: 'same-origin'
+      }
+    )
+      .then(
+        function (response) {
+
+          if (
+            !response.ok
+          ) {
+
+            throw new Error(
+              'LibCal soft refresh failed with HTTP ' +
+              response.status
+            );
+
+          }
+
+
+          return response.text();
+
+        }
+      )
+      .then(
+        function (html) {
+
+          var parser =
+            new DOMParser();
+
+
+          var freshDocument =
+            parser.parseFromString(
+              html,
+              'text/html'
+            );
+
+
+          var currentMain =
+            document.querySelector(
+              'main.s-lc-tablet-main'
+            );
+
+
+          var freshMain =
+            freshDocument.querySelector(
+              'main.s-lc-tablet-main'
+            );
+
+
+          if (
+            !currentMain ||
+            !freshMain
+          ) {
+
+            throw new Error(
+              'LibCal soft refresh could not find the tablet display.'
+            );
+
+          }
+
+
+          /*
+           * The main element's classes control the overall
+           * Available / Upcoming / In Use color/state.
+           */
+          currentMain.className =
+            freshMain.className;
+
+
+          /*
+           * Update the live status panel.
+           */
+          copySection(
+            freshDocument,
+            '.s-lc-space-status-container'
+          );
+
+
+          /*
+           * Update the Next Booking / Next Bookings area.
+           */
+          copySection(
+            freshDocument,
+            '.s-lc-space-upcoming-container'
+          );
+
+
+          /*
+           * Update the header row too so LibCal's displayed
+           * date/time stays current even if its own timer stalls.
+           */
+          copySection(
+            freshDocument,
+            '.s-lc-space-info-container'
+          );
+
+
+          /*
+           * Tell the rest of our code that fresh LibCal
+           * information has just been inserted.
+           */
+          try {
+
+            var event =
+              document.createEvent(
+                'Event'
+              );
+
+
+            event.initEvent(
+              'spacesLibCalSoftRefresh',
+              true,
+              true
+            );
+
+
+            document.dispatchEvent(
+              event
+            );
+
+          }
+          catch (e) {}
+
+        }
+      )
+      .catch(
+        function (e) {
+
+          /*
+           * A failed refresh should never interrupt the
+           * patron display or the overtime alert system.
+           */
+          console.log(
+            'LibCal soft refresh error:',
+            e
+          );
+
+        }
+      )
+      .then(
+        function () {
+
+          refreshInProgress =
+            false;
+
+        }
+      );
+
+  }
+
+
+  function initSoftRefresh() {
+
+    /*
+     * Wait a few seconds after initial page load before
+     * the first refresh so the page can finish starting.
+     */
+    setTimeout(
+      refreshLibCalDisplay,
+      5000
+    );
+
+
+    setInterval(
+      refreshLibCalDisplay,
+      SOFT_REFRESH_MS
+    );
+
+  }
+
+
+  if (
+    document.readyState ===
+    'loading'
+  ) {
+
+    document.addEventListener(
+      'DOMContentLoaded',
+      initSoftRefresh
+    );
+
+  }
+  else {
+
+    initSoftRefresh();
+
+  }
+
+
+})();
+
+
+
+/* ==========================================================
+   RESERVATION WARNINGS + CLOSING NOTICE
+========================================================== */
+
+(function () {
+
+
+  var WARNING_MINUTES = tabletConfig.warningMinutes || [];
+
+
+  var CHECK_EVERY_MS =
+    5000;
+
+
+
+  /* ===============================
+     Pod ID
+  ================================ */
+
+  function getItemId() {
+
+
+    if (
+      window.springyPage &&
+      springyPage.itemId
+    ) {
+
+      return springyPage.itemId;
+
+    }
+
+
+    var hidden =
+      document.querySelector(
+        'input[name="itemId"]'
+      );
+
+
+    return hidden
+      ? hidden.value
+      : 'unknown-item';
+
+  }
+
+
+
+  /* ===============================
+     Is pod currently in use?
+  ================================ */
+
+  function isInUse() {
+
+
+    var statusEl =
+      document.querySelector(
+        '.s-lc-status-display'
+      );
+
+
+    return (
+      statusEl &&
+      /in use/i.test(
+        statusEl.textContent
+      )
+    );
+
+  }
+
+
+
+  /* ===============================
+     Parse time
+  ================================ */
+
+  function parseClockTime(
+    timeStr
+  ) {
+
+
+    if (!timeStr) {
+
+      return null;
+
+    }
+
+
+    var cleaned =
+      timeStr
+        .replace(/\s+/g, '')
+        .toLowerCase();
+
+
+    var parts =
+      cleaned.match(
+        /(\d{1,2}):(\d{2})(am|pm)/
+      );
+
+
+    if (!parts) {
+
+      return null;
+
+    }
+
+
+    var hour =
+      parseInt(
+        parts[1],
+        10
+      );
+
+
+    var minute =
+      parseInt(
+        parts[2],
+        10
+      );
+
+
+    var ampm =
+      parts[3];
+
+
+    if (
+      ampm === 'pm' &&
+      hour !== 12
+    ) {
+
+      hour += 12;
+
+    }
+
+
+    if (
+      ampm === 'am' &&
+      hour === 12
+    ) {
+
+      hour = 0;
+
+    }
+
+
+    var dt =
+      new Date();
+
+
+    dt.setHours(
+      hour,
+      minute,
+      0,
+      0
+    );
+
+
+    return dt;
+
+  }
+
+
+
+  /* ===============================
+     Reservation end time
+  ================================ */
+
+  function parseEndTime() {
+
+
+    var detailEl =
+      document.querySelector(
+        '.s-lc-status-upcoming-booking-detail'
+      );
+
+
+    if (detailEl) {
+
+
+      var text =
+        detailEl.textContent
+          .replace(/\s+/g, ' ');
+
+
+      var matches =
+        text.match(
+          /(\d{1,2}:\d{2}\s*[ap]m)/ig
+        );
+
+
+      if (
+        matches &&
+        matches.length >= 2
+      ) {
+
+
+        var endFromDetail =
+          parseClockTime(
+            matches[
+              matches.length - 1
+            ]
+          );
+
+
+        if (endFromDetail) {
+
+          return endFromDetail;
+
+        }
+
+      }
+
+    }
+
+
+
+    var untilEl =
+      document.querySelector(
+        '.s-lc-status-until-date'
+      );
+
+
+    if (untilEl) {
+
+
+      var untilText =
+        untilEl.textContent;
+
+
+      var match =
+        untilText.match(
+          /until\s+(\d{1,2}:\d{2}\s*[ap]m)/i
+        );
+
+
+      if (match) {
+
+
+        var endFromUntil =
+          parseClockTime(
+            match[1]
+          );
+
+
+        if (endFromUntil) {
+
+          return endFromUntil;
+
+        }
+
+      }
+
+    }
+
+
+    return null;
+
+  }
+
+
+
+  /* ==========================================================
+     END-OF-DAY NOTICE
+  ========================================================== */
+
+  function updateClosingNote() {
+
+
+    var existing =
+      document.getElementById(
+        'spaces-closing-note'
+      );
+
+
+    if (!isInUse()) {
+
+
+      if (existing) {
+
+        existing.parentNode.removeChild(
+          existing
+        );
+
+      }
+
+
+      return;
+
+    }
+
+
+
+    var end =
+      parseEndTime();
+
+
+    if (!end) {
+
+
+      if (existing) {
+
+        existing.parentNode.removeChild(
+          existing
+        );
+
+      }
+
+
+      return;
+
+    }
+
+
+
+    var day =
+      end.getDay();
+
+
+    var hour =
+      end.getHours();
+
+
+    var minute =
+      end.getMinutes();
+
+
+
+    var rule = tabletConfig.closingSchedule[day];
+    var endTime = ("0" + hour).slice(-2) + ":" + ("0" + minute).slice(-2);
+    if (!rule || rule.end !== endTime) {
+      if (existing) existing.parentNode.removeChild(existing);
+      return;
+    }
+    var podClose = (hour % 12 || 12) + ":" + ("0" + minute).slice(-2) + (hour < 12 ? " AM" : " PM");
+
+    /*
+     * Find the RED left panel itself.
+     *
+     * IMPORTANT:
+     * We DO NOT insert the notice into
+     * .s-lc-space-tint-internal anymore.
+     */
+
+    var panel =
+      document.querySelector(
+        '.s-lc-space-primary-in-use'
+      );
+
+
+    if (!panel) {
+
+      return;
+
+    }
+
+
+
+    /*
+     * If the advisory already exists but
+     * is somewhere else in the DOM,
+     * move it into the correct location.
+     */
+
+    if (existing) {
+
+
+      if (
+        existing.parentNode !== panel
+      ) {
+
+        panel.appendChild(
+          existing
+        );
+
+      }
+
+
+      return;
+
+    }
+
+
+
+    /*
+     * Create advisory.
+     */
+
+    var note =
+      document.createElement(
+        'div'
+      );
+
+
+    note.id =
+      'spaces-closing-note';
+
+
+
+    note.innerHTML =
+
+      '<div id="spaces-closing-note-title">' +
+
+        'End-of-Day Reservation' +
+
+      '</div>' +
+
+
+      '<div id="spaces-closing-note-message">' +
+
+        'Your reservation ends at <strong>' + htmlText(podClose) + '</strong>.' +
+        (rule.notice ? '<br><br>' + htmlText(rule.notice) : '') +
+        '<br><br>' + htmlText(tabletConfig.closingReminder) +
+      '</div>';
+
+
+
+    /*
+     * Append as a SEPARATE CHILD
+     * underneath LibCal's original
+     * status content.
+     */
+
+    panel.appendChild(
+      note
+    );
+
+  }
+
+
+
+  /* ==========================================================
+     WARNING STORAGE
+  ========================================================== */
+
+  function makeKey(
+    end,
+    minutes
+  ) {
+
+
+    return (
+      'spaces-warning:' +
+      getItemId() +
+      ':' +
+      end.toISOString() +
+      ':' +
+      minutes
+    );
+
+  }
+
+
+
+  function alreadyShown(
+    end,
+    minutes
+  ) {
+
+
+    return (
+      sessionStorage.getItem(
+        makeKey(
+          end,
+          minutes
+        )
+      ) === '1'
+    );
+
+  }
+
+
+
+  function markShown(
+    end,
+    minutes
+  ) {
+
+
+    sessionStorage.setItem(
+      makeKey(
+        end,
+        minutes
+      ),
+      '1'
+    );
+
+  }
+
+
+
+  /* ==========================================================
+     WARNING UI
+  ========================================================== */
+
+  function ensureUi() {
+
+
+    if (
+      !document.getElementById(
+        'spaces-end-warning'
+      )
+    ) {
+
+
+      var modal =
+        document.createElement(
+          'div'
+        );
+
+
+      modal.id =
+        'spaces-end-warning';
+
+
+
+      modal.innerHTML =
+
+        '<div ' +
+
+          'id="spaces-end-warning-box" ' +
+
+          'role="alertdialog" ' +
+
+          'aria-live="assertive" ' +
+
+          'aria-modal="true">' +
+
+
+          '<div id="spaces-end-warning-title">' +
+
+            'Reservation Ending Soon' +
+
+          '</div>' +
+
+
+          '<div id="spaces-end-warning-minutes"></div>' +
+
+
+          '<div id="spaces-end-warning-message"></div>' +
+
+
+          '<button ' +
+
+            'id="spaces-end-warning-close" ' +
+
+            'type="button">' +
+
+            'OK' +
+
+          '</button>' +
+
+
+        '</div>';
+
+
+
+      document.body.appendChild(
+        modal
+      );
+
+
+
+      document
+        .getElementById(
+          'spaces-end-warning-close'
+        )
+        .onclick =
+          function () {
+
+
+            modal.className =
+              modal.className
+                .replace(
+                  /\bshow\b/g,
+                  ''
+                )
+                .replace(
+                  /\burgent\b/g,
+                  ''
+                );
+
+
+            clearTimeout(
+              modal._hideTimer
+            );
+
+          };
+
+    }
+
+
+
+    if (
+      !document.getElementById(
+        'spaces-end-banner'
+      )
+    ) {
+
+
+      var banner =
+        document.createElement(
+          'div'
+        );
+
+
+      banner.id =
+        'spaces-end-banner';
+
+
+      document.body.appendChild(
+        banner
+      );
+
+    }
+
+  }
+
+
+
+  /* ==========================================================
+     AUDIO ALERT
+  ========================================================== */
+
+  function singleBeep(
+    frequency,
+    durationMs,
+    volume
+  ) {
+
+
+    if (
+      window.SpacesAudio
+    ) {
+
+      window.SpacesAudio.tone(
+        frequency,
+        durationMs,
+        volume,
+        'square'
+      );
+
+    }
+
+  }
+
+
+
+  function playBeep(
+    minutesLeft
+  ) {
+
+
+    var repeat =
+      2;
+
+
+    var frequency =
+      660;
+
+
+    var duration =
+      300;
+
+
+    var spacing =
+      450;
+
+
+    var volume =
+      0.05;
+
+
+
+    if (
+      minutesLeft <= 2
+    ) {
+
+
+      repeat =
+        3;
+
+
+      frequency =
+        880;
+
+
+      duration =
+        350;
+
+
+      spacing =
+        420;
+
+
+      volume =
+        0.06;
+
+    }
+
+
+
+    for (
+      var i = 0;
+      i < repeat;
+      i++
+    ) {
+
+
+      (function (
+        delay
+      ) {
+
+
+        setTimeout(
+          function () {
+
+
+            singleBeep(
+              frequency,
+              duration,
+              volume
+            );
+
+
+          },
+          delay
+        );
+
+
+      })(
+        i * spacing
+      );
+
+    }
+
+  }
+
+
+
+  /* ==========================================================
+     SHOW WARNING
+  ========================================================== */
+
+  function showWarning(
+    minutesLeft
+  ) {
+
+
+    ensureUi();
+
+
+
+    var modal =
+      document.getElementById(
+        'spaces-end-warning'
+      );
+
+
+    var banner =
+      document.getElementById(
+        'spaces-end-banner'
+      );
+
+
+    var mins =
+      document.getElementById(
+        'spaces-end-warning-minutes'
+      );
+
+
+    var msg =
+      document.getElementById(
+        'spaces-end-warning-message'
+      );
+
+
+
+    if (
+      !modal ||
+      !banner ||
+      !mins ||
+      !msg
+    ) {
+
+      return;
+
+    }
+
+
+
+    var message =
+      '';
+
+
+    var bannerDuration =
+      30000;
+
+
+    var modalDuration =
+      30000;
+
+
+
+    if (
+      minutesLeft === 10
+    ) {
+
+
+      message =
+        'Your reservation will end in 10 minutes.';
+
+
+      bannerDuration =
+        30000;
+
+
+      modalDuration =
+        30000;
+
+    }
+
+
+    else if (
+      minutesLeft === 5
+    ) {
+
+
+      message =
+        'Your reservation will end in 5 minutes. Please begin wrapping up.';
+
+
+      bannerDuration =
+        40000;
+
+
+      modalDuration =
+        40000;
+
+    }
+
+
+    else {
+
+
+      message =
+        'Your reservation will end in ' + minutesLeft + (minutesLeft === 1 ? ' minute.' : ' minutes.') + ' Please prepare to leave.';
+
+
+      bannerDuration =
+        45000;
+
+
+      modalDuration =
+        45000;
+
+    }
+
+
+
+    banner.innerHTML =
+      message;
+
+
+    mins.innerHTML =
+      minutesLeft +
+      ' minutes left';
+
+
+    msg.innerHTML =
+      message;
+
+
+
+    modal.className =
+      'show';
+
+
+    banner.className =
+      'show';
+
+
+
+    if (
+      minutesLeft <= 2
+    ) {
+
+
+      modal.className =
+        'show urgent';
+
+    }
+
+
+
+    clearTimeout(
+      modal._hideTimer
+    );
+
+
+    clearTimeout(
+      banner._hideTimer
+    );
+
+
+
+    modal._hideTimer =
+      setTimeout(
+        function () {
+
+
+          modal.className =
+            '';
+
+
+        },
+        modalDuration
+      );
+
+
+
+    banner._hideTimer =
+      setTimeout(
+        function () {
+
+
+          banner.className =
+            '';
+
+
+        },
+        bannerDuration
+      );
+
+  }
+
+
+
+  /* ==========================================================
+     CHECK TIME
+  ========================================================== */
+
+  function checkTimeRemaining() {
+
+
+    if (!isInUse()) {
+
+      return;
+
+    }
+
+
+    var end =
+      parseEndTime();
+
+
+    if (!end) {
+
+      return;
+
+    }
+
+
+    var now =
+      new Date();
+
+
+    var msLeft =
+      end - now;
+
+
+    if (
+      msLeft <= 0
+    ) {
+
+      return;
+
+    }
+
+
+    var minutesLeft =
+      Math.ceil(
+        msLeft / 60000
+      );
+
+
+
+    for (
+      var i = 0;
+      i < WARNING_MINUTES.length;
+      i++
+    ) {
+
+
+      var target =
+        WARNING_MINUTES[i];
+
+
+      if (
+        minutesLeft === target &&
+        !alreadyShown(
+          end,
+          target
+        )
+      ) {
+
+
+        showWarning(
+          target
+        );
+
+
+        playBeep(
+          target
+        );
+
+
+        markShown(
+          end,
+          target
+        );
+
+      }
+
+    }
+
+  }
+
+
+
+  /* ==========================================================
+     INITIALIZE
+  ========================================================== */
+
+  function init() {
+
+
+    ensureUi();
+
+
+    checkTimeRemaining();
+
+
+    updateClosingNote();
+
+
+
+    setInterval(
+      function () {
+
+
+        checkTimeRemaining();
+
+
+        updateClosingNote();
+
+
+      },
+      CHECK_EVERY_MS
+    );
+
+  }
+
+
+
+  if (
+    document.readyState ===
+    'loading'
+  ) {
+
+
+    document.addEventListener(
+      'DOMContentLoaded',
+      init
+    );
+
+  }
+
+
+  else {
+
+
+    init();
+
+  }
+
+
+})();
+
+
+
+/* ==========================================================
+   CUSTOM RESERVATION IMAGE
+========================================================== */
+
+(function () {
+
+
+  var CUSTOM_IMAGE_URL = tabletConfig.customImageUrl;
+  if (!/^https:\/\//i.test(CUSTOM_IMAGE_URL)) return;
+
+
+  var CUSTOM_IMAGE_ALT = tabletConfig.customImageAlt;
+
+
+
+  function replaceQrCodes() {
+
+
+    var containers =
+      document.querySelectorAll(
+        '.s-lc-space-qrcode'
+      );
+
+
+    for (
+      var i = 0;
+      i < containers.length;
+      i++
+    ) {
+
+
+      var container =
+        containers[i];
+
+
+      var canvases =
+        container.querySelectorAll(
+          'canvas'
+        );
+
+
+      for (
+        var c = 0;
+        c < canvases.length;
+        c++
+      ) {
+
+
+        canvases[c].style.display =
+          'none';
+
+
+        canvases[c].setAttribute(
+          'aria-hidden',
+          'true'
+        );
+
+      }
+
+
+
+      var customImage =
+        container.querySelector(
+          '.spaces-custom-reservation-image'
+        );
+
+
+      if (!customImage) {
+
+
+        customImage =
+          document.createElement(
+            'img'
+          );
+
+
+        customImage.className =
+          'spaces-custom-reservation-image';
+
+
+        customImage.src =
+          CUSTOM_IMAGE_URL;
+
+
+        customImage.alt =
+          CUSTOM_IMAGE_ALT;
+
+
+        container.appendChild(
+          customImage
+        );
+
+      }
+
+    }
+
+  }
+
+
+
+  function initializeCustomReservationImage() {
+
+
+    replaceQrCodes();
+
+
+
+    /*
+     * MutationObserver is supported
+     * by the older Safari versions
+     * used on these iPads.
+     */
+
+    var observer =
+      new MutationObserver(
+        function () {
+
+
+          replaceQrCodes();
+
+
+        }
+      );
+
+
+    observer.observe(
+      document.body,
+      {
+
+        childList: true,
+
+        subtree: true
+
+      }
+    );
+
+  }
+
+
+
+  if (
+    document.readyState ===
+    'loading'
+  ) {
+
+
+    document.addEventListener(
+      'DOMContentLoaded',
+      initializeCustomReservationImage
+    );
+
+  }
+
+
+  else {
+
+
+    initializeCustomReservationImage();
+
+  }
+
+
+})();
+
+
+/* ==========================================================
+   MANUAL OVERTIME CHIME - INFORMATION DESK
+
+   This is intentionally separate from the existing automatic
+   10 / 5 / 2 minute reservation warnings above.
+========================================================== */
+
+(function () {
+
+  /*
+   * CHANGE THIS ONE VALUE.
+   * Use the public HTTPS address of the Render service that
+   * hosts the Study Pods dashboard. Do not include a trailing /.
+   *
+   * Example:
+   * https://study-pods-dashboard.onrender.com
+   */
+  var ALERT_API_BASE = String(tabletConfig.dashboardUrl || '').replace(/\/$/, '');
+  if (!/^https:\/\/[^/]+$/i.test(ALERT_API_BASE)) return;
+
+
+  /*
+   * How often this tablet checks for a manual alert.
+   */
+  var ALERT_POLL_MS = Math.max(3000, Number(tabletConfig.alertPollMs) || 3000);
+
+
+  /*
+   * How long the full-screen overtime message stays visible.
+   */
+  var ALERT_DISPLAY_MS = Math.max(1000, Number(tabletConfig.alertDisplayMs) || 20000);
+
+
+  function getPodId() {
+
+    if (
+      window.springyPage &&
+      springyPage.itemId
+    ) {
+
+      return String(
+        springyPage.itemId
+      );
+
+    }
+
+
+    var hidden =
+      document.querySelector(
+        'input[name="itemId"]'
+      );
+
+
+    return hidden
+      ? String(hidden.value)
+      : '';
+
+  }
+
+
+  /* ==========================================================
+     OVERTIME CHIME AUDIO
+     Separate sound from the existing 10 / 5 / 2 minute beeps.
+  ========================================================== */
+
+  function overtimeTone(
+    frequency,
+    durationMs,
+    volume
+  ) {
+
+    if (
+      window.SpacesAudio
+    ) {
+
+      window.SpacesAudio.tone(
+        frequency,
+        durationMs,
+        volume,
+        'sine'
+      );
+
+    }
+
+  }
+
+
+  function playOvertimeChime() {
+
+    /*
+     * Deliberately more attention-grabbing than the normal
+     * 10 / 5 / 2 minute reservation warning sounds.
+     *
+     * Alternating high / low tones for roughly 6.5 seconds.
+     */
+
+    var pattern = [
+
+      { f: 880,  d: 300, t: 0 },
+      { f: 1175, d: 300, t: 350 },
+
+      { f: 880,  d: 300, t: 700 },
+      { f: 1175, d: 300, t: 1050 },
+
+      { f: 880,  d: 300, t: 1400 },
+      { f: 1175, d: 300, t: 1750 },
+
+      { f: 988,  d: 450, t: 2300 },
+      { f: 1319, d: 450, t: 2800 },
+
+      { f: 880,  d: 300, t: 3500 },
+      { f: 1175, d: 300, t: 3850 },
+
+      { f: 880,  d: 300, t: 4200 },
+      { f: 1175, d: 300, t: 4550 },
+
+      { f: 988,  d: 500, t: 5200 },
+      { f: 1319, d: 700, t: 5800 }
+
+    ];
+
+
+    for (
+      var i = 0;
+      i < pattern.length;
+      i++
+    ) {
+
+      (function (tone) {
+
+        setTimeout(
+          function () {
+
+            overtimeTone(
+              tone.f,
+              tone.d,
+              0.35
+            );
+
+          },
+          tone.t
+        );
+
+      })(
+        pattern[i]
+      );
+
+    }
+
+  }
+
+
+  /* ==========================================================
+     OVERTIME ALERT UI
+  ========================================================== */
+
+  function ensureOvertimeAlertUi() {
+
+    if (
+      document.getElementById(
+        'spaces-overtime-alert'
+      )
+    ) {
+      return;
+    }
+
+
+    var overlay =
+      document.createElement(
+        'div'
+      );
+
+
+    overlay.id =
+      'spaces-overtime-alert';
+
+
+    overlay.innerHTML =
+      '<div id="spaces-overtime-alert-box" role="alertdialog" aria-live="assertive" aria-modal="true">' +
+        '<div id="spaces-overtime-alert-icon">&#128276;</div>' +
+        '<div id="spaces-overtime-alert-title">Reservation Ended</div>' +
+        '<div id="spaces-overtime-alert-message">' +
+          htmlText(tabletConfig.overtimeMessage) +
+        '</div>' +
+      '</div>';
+
+
+    document.body.appendChild(
+      overlay
+    );
+
+  }
+
+
+  function showOvertimeAlert() {
+
+    ensureOvertimeAlertUi();
+
+
+    var overlay =
+      document.getElementById(
+        'spaces-overtime-alert'
+      );
+
+
+    if (!overlay) {
+      return;
+    }
+
+
+    overlay.className =
+      'show';
+
+
+    clearTimeout(
+      overlay._hideTimer
+    );
+
+
+    overlay._hideTimer =
+      setTimeout(
+        function () {
+
+          overlay.className =
+            '';
+
+        },
+        ALERT_DISPLAY_MS
+      );
+
+  }
+
+
+  /* ==========================================================
+     REMOTE ALERT POLLING
+  ========================================================== */
+
+  /* ==========================================================
+     CUSTOM TABLET MESSAGES — existing 3-second poll, no new
+     polling interval. Existing automatic/overtime alerts win.
+  ========================================================== */
+
+  var tabletMessage = null;
+  var tabletMessageExpiry = null;
+  var tabletMessagePollSerial = 0;
+  var tabletMessageAppliedSerial = 0;
+  var tabletMessageAcknowledgedId = '';
+  var tabletMessageSoundId = '';
+
+  function messageOverlay() {
+    var overlay = document.getElementById('spaces-tablet-message');
+    if (overlay) return overlay;
+
+    overlay = document.createElement('div');
+    overlay.id = 'spaces-tablet-message';
+    overlay.innerHTML =
+      '<div id="spaces-tablet-message-box" role="alertdialog" aria-modal="true" aria-labelledby="spaces-tablet-message-title" aria-describedby="spaces-tablet-message-text">' +
+      '<div id="spaces-tablet-message-title">' + htmlText(tabletConfig.messageTitle) + '</div>' +
+      '<div id="spaces-tablet-message-text"></div>' +
+      '<button id="spaces-tablet-message-ack" type="button">Acknowledge</button>' +
+      '<div id="spaces-tablet-message-feedback" aria-live="polite"></div></div>';
+    document.body.appendChild(overlay);
+    document.getElementById('spaces-tablet-message-ack').addEventListener('click', acknowledgeTabletMessage);
+    return overlay;
+  }
+
+  function hideTabletMessage() {
+    clearTimeout(tabletMessageExpiry);
+    tabletMessageExpiry = null;
+    tabletMessage = null;
+    var overlay = document.getElementById('spaces-tablet-message');
+    if (overlay) {
+      overlay.className = '';
+      document.getElementById('spaces-tablet-message-text').textContent = '';
+    }
+  }
+
+  function hasPriorityAlert() {
+    return document.hidden ||
+      !!document.querySelector('#spaces-overtime-alert.show, #spaces-end-warning.show, #spaces-audio-unlock');
+  }
+
+  function playTabletMessageSound(id, podId) {
+    // Only once per message, including a full reload; storage failure
+    // still leaves in-memory deduplication.
+    if (tabletMessageSoundId === id) return;
+    tabletMessageSoundId = id;
+    var key = 'spaces-last-custom-message-sound:' + podId;
+    try {
+      if (localStorage.getItem(key) === id) return;
+      localStorage.setItem(key, id);
+    } catch (e) {}
+    if (!window.SpacesAudio || !window.SpacesAudio.tone) return;
+    window.SpacesAudio.tone(587, 180, 0.24, 'sine');
+    setTimeout(function () {
+      window.SpacesAudio.tone(784, 280, 0.24, 'sine');
+    }, 230);
+  }
+
+  function sendMessageReceipt(record, event) {
+    return fetch(ALERT_API_BASE + '/api/tablet-messages/receipt/' + encodeURIComponent(record.podId), {
+      method: 'POST',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'application/json', 'X-Tablet-Token': tabletCredential(record.podId) },
+      body: JSON.stringify({ id: record.id, token: record.token, event: event })
+    }).then(function (response) {
+      if (!response.ok) throw new Error('Receipt unavailable');
+      return response.json();
+    }).then(function (data) {
+      if (!data || !data.ok) throw new Error('Receipt not confirmed');
+      return data;
+    });
+  }
+
+  function confirmTabletMessageDisplayed(record) {
+    if (record.displayed || record.displayScheduled || record.displayRequest) return;
+    record.displayScheduled = true;
+    var afterPaint = function () {
+      setTimeout(function () {
+        record.displayScheduled = false;
+        if (tabletMessage === record && !hasPriorityAlert() &&
+            Date.now() < record.deadline && messageOverlay().className === 'show') {
+          markTabletMessageDisplayed(record);
+        }
+      }, 0);
+    };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(afterPaint);
+    else afterPaint();
+  }
+
+  function markTabletMessageDisplayed(record) {
+    if (record.displayed || record.displayRequest) return;
+    record.displayRequest = true;
+    // Retry on a later existing poll if a network request stalls.
+    var timeout = setTimeout(function () {
+      record.displayRequest = false;
+    }, 5000);
+    sendMessageReceipt(record, 'displayed').then(function () {
+      record.displayed = true;
+    }, function () {}).then(function () {
+      clearTimeout(timeout);
+      record.displayRequest = false;
+    });
+  }
+
+  function acknowledgeTabletMessage() {
+    var record = tabletMessage;
+    if (!record || record.ackPending || Date.now() >= record.deadline) return;
+    var button = document.getElementById('spaces-tablet-message-ack');
+    var feedback = document.getElementById('spaces-tablet-message-feedback');
+    record.ackPending = true;
+    button.disabled = true;
+    feedback.textContent = 'Confirming acknowledgment…';
+    var timeout = setTimeout(function () {
+      if (tabletMessage !== record || !record.ackPending) return;
+      record.ackPending = false;
+      button.disabled = false;
+      feedback.textContent = 'Could not confirm yet. Tap Acknowledge again.';
+    }, 5000);
+
+    sendMessageReceipt(record, 'acknowledged').then(function (data) {
+      if (data.status !== 'acknowledged') throw new Error('Not acknowledged');
+      tabletMessageAcknowledgedId = record.id;
+      if (tabletMessage === record) hideTabletMessage();
+    }).catch(function () {
+      if (tabletMessage !== record) return;
+      record.ackPending = false;
+      button.disabled = false;
+      feedback.textContent = 'Could not confirm yet. Tap Acknowledge again.';
+    }).then(function () {
+      clearTimeout(timeout);
+    });
+  }
+
+  function receiveTabletMessage(message, podId, roundTripMs) {
+    if (!message || typeof message.id !== 'string' ||
+        typeof message.text !== 'string' ||
+        typeof message.receiptToken !== 'string' ||
+        typeof message.remainingMs !== 'number' ||
+        message.id === tabletMessageAcknowledgedId ||
+        typeof message.expiresAt !== 'string') {
+      hideTabletMessage();
+      return;
+    }
+
+    // Subtract round-trip time conservatively. Never use the tablet's
+    // wall clock to compare against the server's wall clock.
+    var remaining = Math.min(120000, message.remainingMs - roundTripMs);
+    if (!(remaining > 0)) { hideTabletMessage(); return; }
+    var deadline = Date.now() + remaining;
+    if (!tabletMessage || tabletMessage.id !== message.id) {
+      hideTabletMessage();
+      tabletMessage = { id: message.id, podId: podId, token: message.receiptToken,
+        sound: message.sound === true, deadline: deadline, displayed: false, ackPending: false };
+      messageOverlay();
+      document.getElementById('spaces-tablet-message-text').textContent = message.text;
+      document.getElementById('spaces-tablet-message-ack').disabled = false;
+      document.getElementById('spaces-tablet-message-feedback').textContent = '';
+    } else {
+      tabletMessage.deadline = Math.min(tabletMessage.deadline, deadline);
+    }
+
+    var record = tabletMessage;
+    clearTimeout(tabletMessageExpiry);
+    tabletMessageExpiry = setTimeout(function () {
+      if (tabletMessage === record) hideTabletMessage();
+    }, Math.max(0, record.deadline - Date.now()));
+
+    // Don't claim that a message was displayed if a higher-priority
+    // reservation alert or the audio unlock screen is covering it.
+    if (hasPriorityAlert() || Date.now() >= record.deadline) {
+      messageOverlay().className = '';
+      return;
+    }
+    messageOverlay().className = 'show';
+    // Also restore text if LibCal has re-created the display DOM.
+    document.getElementById('spaces-tablet-message-text').textContent = message.text;
+    if (record.sound) playTabletMessageSound(record.id, podId);
+    // Report after the UI has been exposed, not just on retrieval.
+    confirmTabletMessageDisplayed(record);
+  }
+
+  // LibCal may re-run the customization on the same page. Share one
+  // receiver, sequence counter, acknowledgment handler and audio state.
+  if (!window.__spacesCustomMessageReceiver) {
+    window.__spacesCustomMessageReceiver = {
+      nextSerial: function () { return ++tabletMessagePollSerial; },
+      apply: function (serial, data, podId, roundTripMs) {
+        if (serial <= tabletMessageAppliedSerial) return;
+        tabletMessageAppliedSerial = serial;
+        receiveTabletMessage(data && data.message, podId, roundTripMs);
+      }
+    };
+  }
+
+  function checkForOvertimeAlert() {
+
+    var podId =
+      getPodId();
+
+
+    if (!podId) {
+      return;
+    }
+
+
+    if (
+      !ALERT_API_BASE ||
+      /YOUR-RENDER-SERVICE/i.test(
+        ALERT_API_BASE
+      )
+    ) {
+
+      return;
+
+    }
+
+
+    var url =
+      ALERT_API_BASE +
+      '/api/pod-alert/' +
+      encodeURIComponent(
+        podId
+      ) +
+      '?_ts=' +
+      new Date().getTime();
+
+
+    var messageSerial = window.__spacesCustomMessageReceiver.nextSerial();
+    var messagePollStartedAt = Date.now();
+
+    fetch(
+      url,
+      {
+        cache: 'no-store',
+        credentials: 'omit',
+        headers: { 'X-Tablet-Token': tabletCredential(podId) }
+      }
+    )
+      .then(
+        function (response) {
+
+          if (!response.ok) {
+            throw new Error(
+              'Alert request failed with HTTP ' +
+              response.status
+            );
+          }
+
+
+          return response.json();
+
+        }
+      )
+      .then(
+        function (data) {
+
+          // Defer custom-message display until the original overtime
+          // handler below has had the chance to show its priority alert.
+          var roundTripMs = Date.now() - messagePollStartedAt;
+          setTimeout(function () {
+            window.__spacesCustomMessageReceiver.apply(messageSerial, data, podId, roundTripMs);
+          }, 0);
+
+          if (
+            !data ||
+            !data.alert ||
+            !data.alert.id
+          ) {
+            return;
+          }
+
+
+          var storageKey =
+            'spaces-last-overtime-alert:' +
+            podId;
+
+
+          var previousId =
+            localStorage.getItem(
+              storageKey
+            );
+
+
+          if (
+            previousId ===
+            String(data.alert.id)
+          ) {
+            return;
+          }
+
+
+          /*
+           * Save the ID before playing so the same remote alert
+           * is never replayed by a later soft status refresh.
+           */
+          localStorage.setItem(
+            storageKey,
+            String(data.alert.id)
+          );
+
+
+          playOvertimeChime();
+          showOvertimeAlert();
+
+        }
+      )
+      .catch(
+        function (e) {
+
+          /*
+           * Polling failures stay silent to the patron.
+           */
+          console.log(
+            'Overtime alert check failed:',
+            e
+          );
+
+        }
+      );
+
+  }
+
+
+  function initOvertimeAlerts() {
+
+    ensureOvertimeAlertUi();
+
+
+    checkForOvertimeAlert();
+
+
+    setInterval(
+      checkForOvertimeAlert,
+      ALERT_POLL_MS
+    );
+
+  }
+
+
+  if (
+    document.readyState ===
+    'loading'
+  ) {
+
+    document.addEventListener(
+      'DOMContentLoaded',
+      initOvertimeAlerts
+    );
+
+  }
+  else {
+
+    initOvertimeAlerts();
+
+  }
+
+
+})();
+
+})();
+</script>
