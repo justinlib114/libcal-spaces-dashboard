@@ -4,7 +4,7 @@ An independent staff-facing dashboard for libraries using Springshare LibCal Spa
 Originally developed at Greenburgh Public Library. This is an unofficial integration,
 not an official Springshare product.
 
-**Version 0.1.0-beta.1 — development preview.** This package is not yet a verified
+**Version 0.1.0-beta.2 — development preview.** This package is not yet a verified
 production release. Validate using a separate test LibCal category and test staff
 accounts before allowing real patron records or write actions.
 
@@ -22,25 +22,36 @@ accounts before allowing real patron records or write actions.
 Individual libraries operate independent deployments. The application discovers the
 spaces in one configured location/category; there is no fixed number of spaces.
 
-## Quick start: Render
+## Quick start: guided installation (Render)
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
+**New installation:** download or clone this repository, then double-click
+`setup/index.html` in the extracted folder to open it in a modern browser.
+The [offline installation wizard](setup/index.html) is a standalone local HTML
+file; GitHub's file viewer displays source, so download and open it instead.
 
-The button works when this README is hosted in an accessible Git repository.
-Before distribution, the maintainer should replace the target with the explicit
-repository URL and tested stable branch. As delivered in a ZIP, there is no live
-public repository or deployed application.
+1. Enter your library's LibCal settings and planned Render dashboard URL.
+2. Configure Google Workspace sign-in and select the desired features.
+3. If selected, generate and install the tablet customization and configure the
+   new Apps Script mailer; paste its deployed `/exec` URL into the wizard.
+4. Create a Render Blueprint from this repository, confirm the **Free** plan,
+   and paste the wizard's single private `SETUP_CONFIG_JSON` value when prompted.
+   Render generates `SESSION_SECRET` independently.
+5. Verify the actual Render URL, register the matching Google OAuth callback,
+   and sign in. If the URL changed, regenerate the tablet code using the same
+   open wizard without rotating its credentials.
+6. Refresh and validate with synthetic reservations, unauthorized-account checks,
+   and synthetic integration tests before connecting real patron data.
 
-1. Check your organization permits using its LibCal API and approved cloud hosting.
-2. Create LibCal API credentials and identify the location and category.
-3. Create a Google OAuth web application and authorized staff list.
-4. Deploy using the included `render.yaml` Blueprint in your own Render account.
-5. Register the exact HTTPS callback URL in Google Cloud, then sign in.
-6. Refresh the dashboard, open Diagnostics and verify the discovered spaces.
-7. Use synthetic bookings to test before adding real staff or enabling advanced integrations.
+The wizard runs locally without a database or external setup service. It does
+not create Google or LibCal resources for you; these require institutional account
+access. Optional features can be configured before the initial deploy. Keep the
+wizard open until you have saved your private configuration and completed all
+setup. Never commit the generated JSON, .env, or personalized tablet code.
 
-See the full [Render deployment guide](docs/render-deployment.md), [settings reference](docs/configuration.md)
-and [pilot checklist](docs/pilot-checklist.md).
+See the [guided installation guide](docs/guided-installation.md),
+[Render deployment guide](docs/render-deployment.md), [settings reference](docs/configuration.md)
+and [pilot checklist](docs/pilot-checklist.md). For existing services, individual
+environment variables are still supported and override bundled settings.
 
 ## Optional integrations
 
@@ -48,7 +59,8 @@ and [pilot checklist](docs/pilot-checklist.md).
 - [Google Apps Script incident mailer](integrations/google-apps-script/README.md)
 
 Neither integration is needed for the core staff dashboard. Optional server routes
-and their controls are disabled until explicitly enabled.
+and their controls are disabled until explicitly enabled. The wizard can configure
+both integrations, either one, or neither before the initial deployment.
 
 ## Local development
 
@@ -74,7 +86,8 @@ redeploys and scaling invalidate those in-memory records. Do not enable autoscal
 ## Upgrades
 
 Use a separate stable deployment branch and test upgrades in an isolated staging
-instance. Automatic service deploys are disabled in the Blueprint. Review release
+instance. Automatic service deploys are disabled in the Blueprint; review automatic Blueprint
+sync separately. Do not replace existing credentials just to migrate to the wizard. Review release
 notes, new configuration and updated tablet/mailer protocols before redeploying.
 
 ## Publication and licensing

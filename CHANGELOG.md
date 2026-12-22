@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.0-beta.2 — guided cloud installation
+
+- Standalone, offline five-step installation wizard; no setup server or database.
+- One versioned, private `SETUP_CONFIG_JSON` Blueprint prompt; existing
+  explicit environment variables remain supported and take precedence.
+- Free single-instance Blueprint; automatic session secret generation remains.
+- Setup-time selection of optional integrations, automatic independent per-space
+  tablet tokens and incident mailer secret, generated tablet code and script properties.
+- Export a private configuration or .env for a fresh manual Web Service.
+- Reuse actual server-side config validation in the wizard; test built artifact
+  parity, secret separation, optional combinations, and simulated browser flow.
+- Updated documentation for new deployments and upgrades.
+
+Live staging and physical tablet verification remain required.
+
 ## 0.1.0-beta.1 — initial portable development preview
 
 - Central library configuration and configurable time zones; generic names and labels.

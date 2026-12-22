@@ -29,6 +29,21 @@ until a pilot and institutional security/privacy review are complete.
 - Apply dependency updates promptly after testing and consult npm audit. A passing
   audit detects only known reported dependency vulnerabilities.
 
+## Offline installer
+
+Open only a verified copy of the installer from the authorized repository, locally
+in a modern browser. It has no external script, analytics, storage or network
+requests; CSP pins its generated script and prevents form submission/network
+connections. User-initiated links open the external service consoles separately.
+Credentials are held in page memory until the tab closes and may be copied or
+downloaded only when requested. The private setup JSON and .env contain secrets;
+protect these like passwords, do not commit or send them to support, and clear
+clipboard/downloads when finished according to your institution's policy.
+The optional tablet output contains only its polling credentials and its display
+settings, never OAuth, LibCal client, session or incident credentials. The server
+accepts only allowlisted bundle keys, with explicit individual env values taking
+precedence. No arbitrary host environment changes are allowed via the bundle.
+
 ## Reporting
 Do not open a public issue containing real data or secret values. Report suspected
 security issues privately to the repository maintainer through an approved
