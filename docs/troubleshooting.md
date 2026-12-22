@@ -3,6 +3,16 @@
 **Service fails to start:** Inspect Render logs for the missing configuration key.
 Use .env.example for naming and format. Never copy real secrets into support requests.
 Ensure the Node engine is 24.x and the lockfile is included.
+For a new wizard deployment, paste the exact single-line `SETUP_CONFIG_JSON` in
+Render (without added quotation marks). If existing separate variables are set,
+they override their corresponding bundled settings. Redo or adjust configuration
+privately; do not paste it into support requests.
+
+**Unable to open installer:** Extract the ZIP, then open `setup/index.html` locally
+in a modern browser rather than GitHub's source viewer. The file contains all
+its own code. Clipboard access may be blocked by the browser; use the visible
+manual copy fallback or download the private file. If an external Apps Script
+step is incomplete, keep the wizard open so the generated secret stays unchanged.
 
 **Google redirect_uri_mismatch:** Add the exact canonical HTTPS origin plus
 /auth/google/callback to your OAuth Web client. APP_BASE_URL overrides the default

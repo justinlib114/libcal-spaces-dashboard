@@ -9,6 +9,15 @@ The package was checked with Node.js 24 and mock/synthetic data. Automated tests
 - Simulated DOM behavior for optional features disabled, enabled and messaging-only
 - Syntax parsing of the generalized tablet customization
 
+Beta.2 adds a test of the generated offline installer against its source,
+allowlisted bundle validation, optional feature combinations, dotenv parsing,
+per-space tablet token scoping, script-safe HTML output, Apps Script property
+matching and basic/full simulated wizard navigation. The original dashboard and
+integration regression tests continue to run, including a replay of server HTTP
+checks with only bundled app settings. The final beta.2 run passed 30 tests.
+Dependency versions are unchanged; an offline (cached) npm audit reported zero
+known vulnerabilities. Perform a fresh online audit before release.
+
 The DOM tests use jsdom; they do not validate actual browser rendering, dialogs,
 Safari audio or LibCal's live DOM. Local Chromium could not launch in the test
 environment. The automated OAuth test uses synthetic signed cookies; it is not a
