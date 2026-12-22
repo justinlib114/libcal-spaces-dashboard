@@ -1,0 +1,379 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 14px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+}
+
+.muted {
+  color: #666;
+  font-size: 13px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 4px;
+}
+
+input,
+button {
+  padding: 7px 10px;
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  vertical-align: top;
+}
+
+.table th {
+  background: #f2f2f2;
+  text-align: left;
+}
+
+.error {
+  color: #b00020;
+}
+
+.available {
+  color: green;
+  font-weight: 700;
+}
+
+.reserved {
+  color: #b00020;
+  font-weight: 700;
+}
+
+.card-number {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+}
+
+.check-status {
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.check-in {
+  color: #0a7a33;
+}
+
+.check-out {
+  color: #8a2be2;
+}
+
+.check-none {
+  color: #b00020;
+}
+
+/* Last Reservation column styling */
+.table td.last-reservation {
+  background-color: #f5f5f5;
+}
+
+.table th.last-reservation {
+  background-color: #e6e6e6;
+}
+
+.last-reservation .card-number,
+.last-reservation strong {
+  color: #333;
+}
+
+.last-reservation {
+  opacity: 0.95;
+}
+
+.recently-ended-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #555;
+  background: #e9e9e9;
+  border: 1px solid #d2d2d2;
+  border-radius: 999px;
+}
+
+/* Checkout overdue — independent of reservation availability. */
+.checkout-overdue[hidden] {
+  display: none !important;
+}
+
+.checkout-overdue {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid;
+  border-left-width: 4px;
+  border-radius: 6px;
+  line-height: 1.35;
+}
+
+.checkout-overdue--warning {
+  background: #fff4d2;
+  color: #704400;
+  border-color: #af7208;
+}
+
+.checkout-overdue--late {
+  background: #fdecec;
+  color: #981326;
+  border-color: #b00020;
+}
+
+.checkout-overdue--urgent {
+  background: #8c1021;
+  color: #ffffff;
+  border-color: #610a17;
+}
+
+.checkout-overdue-title,
+.checkout-overdue-elapsed {
+  display: block;
+}
+
+.checkout-overdue-title {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.checkout-overdue-elapsed {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.action-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.btn-checkin {
+  background: #0a7a33;
+}
+
+.btn-checkout {
+  background: #8a2be2;
+}
+
+.message {
+  margin: 0 0 12px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.message.hidden {
+  display: none;
+}
+
+.message.info {
+  background: #e8f1ff;
+  color: #0b57d0;
+  border: 1px solid #b8d2ff;
+}
+
+.message.success {
+  background: #e8f7ec;
+  color: #0a7a33;
+  border: 1px solid #b7e2c2;
+}
+
+.message.error {
+  background: #fdecec;
+  color: #b00020;
+  border: 1px solid #f2b8c1;
+}
+
+/* Manual overtime alert button */
+.alert-column {
+  min-width: 150px;
+}
+
+.btn-overtime-alert {
+  border: none;
+  border-radius: 7px;
+  padding: 9px 12px;
+  background: #b00020;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-overtime-alert:hover {
+  background: #8a0019;
+}
+
+.btn-overtime-alert:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Collapsible daily overtime chime history under each pod button */
+.pod-alert-history {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #333;
+}
+
+.pod-alert-history summary {
+  cursor: pointer;
+  color: #005ea2;
+  font-weight: 700;
+  padding: 4px 0;
+}
+
+.pod-alert-history summary:focus-visible {
+  outline: 2px solid #005ea2;
+  outline-offset: 2px;
+}
+
+.pod-alert-history-list {
+  margin: 5px 0 0;
+  padding: 8px 8px 8px 24px;
+  border: 1px solid #ddd;
+  background: #f8f8f8;
+  border-radius: 6px;
+  max-height: 170px;
+  overflow-y: auto;
+  line-height: 1.6;
+}
+
+.pod-alert-history-list li + li {
+  margin-top: 3px;
+}
+
+
+/* Staff-only incident reporting */
+.btn-general-incident {
+  color: #fff;
+  background: #184e77;
+  border: 1px solid #184e77;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.btn-general-incident:hover { background: #103a5c; }
+.btn-incident-linked {
+  background: #fff;
+  color: #184e77;
+  border: 1px solid #184e77;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.incident-reservation-link { margin-top: 8px; }
+.incident-dialog {
+  width: min(630px, calc(100% - 20px));
+  max-height: 87vh;
+  overflow-y: auto;
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: 0 12px 50px #0005;
+}
+.incident-dialog::backdrop { background: #0009; }
+.incident-dialog h2 { margin: 0 0 10px; font-size: 20px; }
+.incident-dialog h3 { margin: 12px 0 8px; font-size: 15px; }
+.incident-dialog label { display: block; font-size: 14px; font-weight: 700; margin: 12px 0 4px; }
+.incident-dialog input,
+.incident-dialog select,
+.incident-dialog textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+  border: 1px solid #777;
+  border-radius: 5px;
+  background: #fff;
+  color: #111;
+}
+.incident-dialog button:focus-visible,
+.incident-dialog input:focus-visible,
+.incident-dialog select:focus-visible,
+.incident-dialog textarea:focus-visible,
+.btn-incident-linked:focus-visible,
+.btn-general-incident:focus-visible {
+  outline: 3px solid #166ac4;
+  outline-offset: 2px;
+}
+.incident-note { font-size: 12px; color: #444; line-height: 1.5; }
+.incident-reservation-details {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) 2fr;
+  gap: 7px 10px;
+  font-size: 13px;
+  background: #f4f5f7;
+  padding: 12px;
+}
+.incident-reservation-details dt { font-weight: 700; }
+.incident-reservation-details dd { margin: 0; overflow-wrap: anywhere; }
+.incident-feedback { min-height: 1.4em; font-size: 13px; color: #0a7a33; }
+.incident-feedback.incident-error { color: #b00020; font-weight: 700; }
+.incident-dialog-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+.incident-dialog-buttons button { padding: 9px 14px; }
+/* Explicitly respect HTML hidden regardless of author CSS for section layout. */
+.incident-dialog [hidden] { display: none !important; }
+
+/* Preserve actual feature and privacy visibility, independent of layout rules. */
+[hidden] { display: none !important; }
+#diagnostic-dialog { max-width: min(90vw, 620px); padding: 24px; }

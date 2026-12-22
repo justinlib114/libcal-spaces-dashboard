@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Spaces Dashboard</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/dashboard.css" />
+  <link rel="stylesheet" href="/tablet-messages.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1 id="dashboard-title">Spaces Dashboard</h1>
+      <div id="meta" class="muted">—</div>
+    </div>
+
+    <div class="controls">
+      <label for="date">
+        Date
+        <input id="date" type="date" required />
+      </label>
+
+      <button id="refresh" type="button">Refresh</button>
+      <button id="diagnostics" type="button">Diagnostics</button>
+      <button id="logout" type="button">Sign out</button>
+      <button id="incident-general-button" type="button" hidden class="btn-general-incident">Document General Incident</button>
+    </div>
+  </header>
+
+  <div id="message" class="message hidden"></div>
+
+  <main>
+    <table class="table">
+      <thead>
+        <tr>
+          <th id="space-heading">Space</th>
+          <th>Status</th>
+          <th>Current Reservation</th>
+          <th>Next Reservation</th>
+          <th class="last-reservation">Last Reservation</th>
+          <th id="alert-heading">Tablet Actions</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        <tr><td colspan="6" class="muted">Choose a date and click Refresh.</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+
+  <!-- Staff incident reporting dialog; no data leaves until submission. -->
+  <dialog id="incident-dialog" class="incident-dialog" aria-labelledby="incident-dialog-title">
+    <form id="incident-form">
+      <h2 id="incident-dialog-title">Document Incident</h2>
+      <p class="incident-note">Reports are emailed to designated staff. Patron fields are included only if the library enables them. The incident time may differ from the submission time.</p>
+
+      <section id="incident-linked-fields" hidden aria-label="Linked LibCal reservation">
+        <h3>Reservation details (verified with LibCal on submission)</h3>
+        <dl class="incident-reservation-details">
+          <dt id="incident-linked-space-label">Space</dt><dd id="incident-linked-pod"></dd>
+          <dt>Patron</dt><dd id="incident-linked-name"></dd>
+          <dt>Library card</dt><dd id="incident-linked-card"></dd>
+          <dt>Booking ID</dt><dd id="incident-linked-book"></dd>
+          <dt>Reservation</dt><dd id="incident-linked-time"></dd>
+        </dl>
+      </section>
+
+      <section id="incident-general-fields" aria-label="Manual incident details">
+        <label id="incident-space-label" for="incident-pod-id">Space</label>
+        <select id="incident-pod-id"></select>
+        <label for="incident-patron-name">Patron name (optional)</label>
+        <input id="incident-patron-name" type="text" maxlength="150" autocomplete="off">
+        <label for="incident-library-card">Library card number (optional)</label>
+        <input id="incident-library-card" type="text" maxlength="40" autocomplete="off">
+      </section>
+
+      <label id="incident-at-label" for="incident-at">Incident date and time <span aria-hidden="true">*</span></label>
+      <input id="incident-at" type="datetime-local" required>
+      <label for="incident-type">Incident type <span aria-hidden="true">*</span></label>
+      <select id="incident-type" required></select>
+      <label for="incident-description">Incident description <span aria-hidden="true">*</span></label>
+      <textarea id="incident-description" required minlength="10" maxlength="4000" rows="5" placeholder="Describe what occurred, including relevant times, interactions, and factual observations."></textarea>
+      <label for="incident-action">Action taken <span aria-hidden="true">*</span></label>
+      <select id="incident-action" required></select>
+      <label for="incident-action-details">Action details / follow-up (optional)</label>
+      <textarea id="incident-action-details" maxlength="1500" rows="2"></textarea>
+      <p id="incident-feedback" class="incident-feedback" aria-live="polite"></p>
+      <div class="incident-dialog-buttons">
+        <button id="incident-cancel" type="button">Cancel</button>
+        <button id="incident-submit" type="submit" class="btn-general-incident">Email Incident Report</button>
+      </div>
+      <p class="incident-note">The submitting staff member and submission time are attached automatically. Incident descriptions are sent to the configured email recipients. Avoid unnecessary patron information.</p>
+    </form>
+  </dialog>
+
+  <dialog id="diagnostic-dialog" aria-labelledby="diagnostic-title">
+    <h2 id="diagnostic-title">Installation diagnostics</h2>
+    <pre id="diagnostic-results" style="white-space:pre-wrap"></pre>
+    <button type="button" id="diagnostic-close">Close</button>
+  </dialog>
+  <script src="/client-config.js"></script>
+  <script src="/dashboard.js"></script>
+  <script src="/tablet-messages.js"></script>
+</body>
+</html>
