@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__SCRIPT_HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<title>Install LibCal Spaces Dashboard</title>
+<style>
+:root{color-scheme:light;--ink:#162631;--muted:#475c68;--line:#d8e3e8;--base:#f2f6f7;--accent:#086c68;--deep:#123544;--pale:#e8f5f2}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--deep);color:white;padding:19px 32px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:18px}.privacy{font-size:13px;color:#e2eff0}
+.shell{display:grid;grid-template-columns:245px minmax(0,1fr);max-width:1180px;margin:36px auto;padding:0 24px;gap:24px;align-items:start}
+nav{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 12px}
+nav h2{font-size:14px;margin:5px 12px 16px;color:var(--muted)}
+nav ol{list-style:none;padding:0;margin:0}nav li{margin:3px 0}
+.nav-step{display:flex;align-items:center;width:100%;background:transparent;color:var(--muted);border:0;text-align:left;gap:11px;padding:12px;border-radius:7px;font-size:14px;font-weight:600}
+.nav-step span:first-child{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;flex:none;font-size:13px}
+.nav-step[aria-current=step]{color:#075b57;background:var(--pale)}.nav-step[aria-current=step] span:first-child{background:var(--accent);border-color:var(--accent);color:white}
+.nav-step:disabled{cursor:default;opacity:.62}.nav-step:not(:disabled):hover{background:#edf5f5}
+.main{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 14px #1f3b4808}
+.content{padding:30px 34px 28px}h1{font-size:29px;line-height:1.2;letter-spacing:-.025em;margin:0 0 12px}h2{font-size:20px;letter-spacing:-.015em;margin:25px 0 10px}h3{font-size:16px;margin:0 0 8px}p{margin:0 0 14px}.sub{color:var(--muted);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}.full{grid-column:1/-1}
+label{font-weight:650;font-size:14px;display:block;margin-bottom:5px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{font:inherit;color:var(--ink);width:100%;min-width:0;border:1px solid #a9bac3;border-radius:7px;background:white;padding:10px 12px;box-shadow:0 1px 2px #16263108}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:19px;height:19px;flex:none;margin:2px 0 0}
+textarea{min-height:95px;resize:vertical}textarea[readonly]{background:#f7fafb;font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #179d96;outline-offset:3px}small,.hint{display:block;color:var(--muted);font-size:13px;margin-top:5px}
+fieldset{border:0;padding:0;margin:0 0 24px;min-width:0}legend{font-size:18px;font-weight:700;margin-bottom:10px}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:600;margin:0;padding:9px 0}.check small{font-weight:400;margin-top:2px}
+.check-list{border:1px solid var(--line);border-radius:9px;padding:6px 15px}.check-list .check+.check{border-top:1px solid var(--line)}
+.note{background:#edf5f7;border-left:4px solid #45949b;border-radius:6px;padding:12px 14px;margin:14px 0;font-size:14px}
+.warn{background:#fff5e2;border-color:#b27618;color:#57360b}.error{background:#fcebea;color:#831d1d;border-left:4px solid #b42318;border-radius:5px;padding:11px 15px;white-space:pre-wrap;margin:0 34px 14px}
+footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:17px 34px;gap:10px}
+button{font:inherit;font-weight:650;cursor:pointer;padding:9px 15px;border-radius:7px;border:1px solid #a9bac3;color:var(--deep);background:white}
+button:hover:not(:disabled){background:#edf5f5}button.primary{color:white;background:var(--accent);border-color:var(--accent)}button.primary:hover:not(:disabled){background:#075b57}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+a{color:#075e60;text-underline-offset:3px}code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+.output-line{display:flex;align-items:center;gap:8px}.output-line code{flex:1;min-width:0;display:block;background:#f2f6f7;border:1px solid var(--line);padding:8px;border-radius:6px;overflow-wrap:anywhere}
+.output{border:1px solid var(--line);border-radius:9px;padding:16px;margin:14px 0}.output p{font-size:14px;color:var(--muted)}
+.schedule{display:grid;grid-template-columns:100px 138px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}.schedule label{margin:0}
+details{margin:16px 0}summary{cursor:pointer;font-weight:650}details[open] summary{margin-bottom:12px}
+.status{min-height:24px;color:#075b57;font-size:14px;font-weight:600;margin:0 34px 12px}
+.review-list{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:9px 14px;font-size:14px}.review-list dt{color:var(--muted)}.review-list dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.steps{padding-left:23px}.steps li{margin-bottom:9px}
+[hidden]{display:none!important}
+@media(max-width:820px){.shell{grid-template-columns:1fr;margin:16px auto;padding:0 12px;gap:12px}nav{padding:5px 8px}nav h2{display:none}nav ol{display:flex;flex-wrap:wrap;gap:2px}nav li{flex:1 1 auto;margin:0}.nav-step{padding:7px;gap:6px;font-size:12px}.nav-step span:first-child{width:22px;height:22px}.content{padding:23px 20px}footer{padding:15px 20px}.error,.status{margin-left:20px;margin-right:20px}header{padding:15px 20px}.privacy{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.schedule{grid-template-columns:1fr 1fr}.schedule input:last-child{grid-column:1/-1}.review-list{grid-template-columns:1fr;gap:4px}.review-list dd{margin-bottom:10px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="brand">LibCal Spaces Dashboard</div><div class="privacy">Offline installer · No data sent to a setup server</div></header>
+<div class="shell">
+<nav aria-label="Installation steps">
+<h2>Installation</h2>
+<ol>
+<li><button type="button" class="nav-step" data-step="0" aria-current="step"><span>1</span><span>Library</span></button></li>
+<li><button type="button" class="nav-step" data-step="1" disabled><span>2</span><span>Staff sign-in</span></button></li>
+<li><button type="button" class="nav-step" data-step="2" disabled><span>3</span><span>Features</span></button></li>
+<li><button type="button" class="nav-step" data-step="3" disabled><span>4</span><span>Integrations</span></button></li>
+<li><button type="button" class="nav-step" data-step="4" disabled><span>5</span><span>Deploy</span></button></li>
+</ol>
+</nav>
+<main class="main">
+<noscript><p class="error">Enable JavaScript to use this local installer. No separate server is required.</p></noscript>
+<form id="wizard" autocomplete="off" novalidate>
+<div class="content">
+<section data-panel="0" aria-labelledby="title-0">
+<h1 tabindex="-1" id="title-0">Set up your library</h1>
+<p class="sub">Enter the settings for one LibCal location and category. Use a test space and synthetic bookings for the first installation.</p>
+<div class="grid">
+<div><label for="libraryName">Library name</label><input id="libraryName" required maxlength="120" placeholder="Example Public Library"></div>
+<div><label for="timeZone">Library time zone (IANA)</label><input id="timeZone" required list="zones" placeholder="America/New_York"><datalist id="zones"></datalist><small>Use the institution's time zone, not necessarily your computer's.</small></div>
+<div><label for="spaceLabel">Singular space label</label><input id="spaceLabel" required maxlength="40" value="Space"></div>
+<div><label for="spacesLabel">Plural space label</label><input id="spacesLabel" required maxlength="40" value="Spaces"></div>
+<div class="full"><label for="libcalUrl">LibCal base URL</label><input id="libcalUrl" required type="url" placeholder="https://yourlibrary.libcal.com"><small>Use only the HTTPS hostname, not a LibCal page or API path.</small></div>
+<div><label for="locationId">Location ID</label><input id="locationId" required inputmode="numeric" pattern="[0-9]+" placeholder="12345"></div>
+<div><label for="categoryId">Category ID</label><input id="categoryId" required inputmode="numeric" pattern="[0-9]+" placeholder="67890"></div>
+<div><label for="libcalClientId">LibCal API client ID</label><input id="libcalClientId" required autocomplete="off" spellcheck="false"></div>
+<div><label for="libcalSecret">LibCal API client secret</label><input id="libcalSecret" type="password" required autocomplete="new-password" spellcheck="false"></div>
+<div class="full"><label for="dashboardUrl">Expected dashboard URL</label><input id="dashboardUrl" required type="url" placeholder="https://your-library-spaces.onrender.com"><small>Choose a planned Render service hostname. Verify the actual URL after deployment; if Render assigns a different name, update the OAuth callback and tablet code.</small>
+<label class="check"><input type="checkbox" id="customOrigin"><span>This is a custom HTTPS domain already planned for the service<small>Otherwise Render provides the application's actual public origin automatically.</small></span></label></div>
+</div>
+<div class="note">Your entries and generated secrets stay in this browser tab. Keep it open until you have saved your private configuration and completed any external setup. Closing or reloading resets it.</div>
+</section>
+<section data-panel="1" aria-labelledby="title-1" hidden>
+<h1 tabindex="-1" id="title-1">Staff sign-in</h1>
+<p class="sub">Create a Google OAuth Web application client in your institution's Google Cloud project.</p>
+<div class="note"><strong>Authorized redirect URI</strong><div class="output-line"><code id="callback"></code><button type="button" id="copy-callback">Copy</button></div>Confirm this URL after Render assigns its hostname.</div>
+<p><a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener noreferrer">Open Google Auth Platform</a> · <a href="https://developers.google.com/identity/protocols/oauth2/web-server" target="_blank" rel="noopener noreferrer">OAuth documentation</a></p>
+<div class="grid">
+<div class="full"><label for="googleClientId">OAuth client ID</label><input id="googleClientId" required autocomplete="off" spellcheck="false"></div>
+<div class="full"><label for="googleSecret">OAuth client secret</label><input type="password" id="googleSecret" required autocomplete="new-password" spellcheck="false"></div>
+<div class="full"><label for="domain">Google Workspace domain</label><input id="domain" required placeholder="yourlibrary.org" spellcheck="false"></div>
+<div class="full"><label for="staffEmails">Authorized staff emails</label><textarea id="staffEmails" required placeholder="staff@yourlibrary.org, supervisor@yourlibrary.org" rows="3" spellcheck="false"></textarea><small>Comma-separated; only listed staff in this Workspace domain can sign in.</small></div>
+</div>
+</section>
+<section data-panel="2" aria-labelledby="title-2" hidden>
+<h1 tabindex="-1" id="title-2">Choose your features</h1>
+<p class="sub">Enable only the integrations you intend to configure now. You can deploy the core dashboard without a tablet or email service.</p>
+<fieldset><legend>Dashboard</legend>
+<div class="check-list">
+<label class="check"><input id="checkInOut" type="checkbox" checked><span>Staff check-in and check-out<small>Permit authorized staff to change reservation attendance status.</small></span></label>
+<label class="check"><input id="indicators" type="checkbox" checked><span>Overtime indicators<small>Show overdue reservations on the dashboard.</small></span></label>
+<label class="check"><input id="embed" type="checkbox"><span>Allow LibCal embedding<small>Keep off unless required; browsers may block the embedded sign-in cookie.</small></span></label>
+</div></fieldset>
+<fieldset><legend>Optional integrations</legend>
+<div class="check-list">
+<label class="check"><input id="localTablet" type="checkbox"><span>Customized tablet display<small>Local warnings, display styling and closing reminders. Remote features also include this customization.</small></span></label>
+<label class="check"><input id="chimes" type="checkbox"><span>Overtime chimes<small>Allow staff to trigger an audible/visual reminder on configured tablets.</small></span></label>
+<label class="check"><input id="messages" type="checkbox"><span>Tablet messaging<small>Send generic staff messages to configured tablets.</small></span></label>
+<label class="check"><input id="incidents" type="checkbox"><span>Incident reporting<small>Email reports through a dedicated Google Apps Script web app.</small></span></label>
+</div></fieldset>
+<fieldset><legend>Patron information</legend>
+<div class="grid"><label class="check"><input id="showNames" type="checkbox" checked><span>Show patron names to staff</span></label>
+<div><label for="cardDisplay">Library card number display</label><select id="cardDisplay"><option value="hidden">Hidden</option><option value="masked">Last four digits</option><option value="full">Full number (if authorized)</option></select></div>
+<div class="full"><label for="cardField">Known LibCal card field (optional)</label><input id="cardField" placeholder="e.g. q12345" pattern="[A-Za-z0-9_]+"><small>Only configure a field you have verified in your LibCal response.</small></div></div>
+</fieldset>
+<p class="hint">Patron names in logs remain disabled. The app is an independent integration; review privacy and retention requirements before using real patron information.</p>
+</section>
+<section data-panel="3" aria-labelledby="title-3" hidden>
+<h1 tabindex="-1" id="title-3">Prepare integrations</h1>
+<p class="sub">Complete only the sections you selected. Secrets are generated once in this tab, so the tablet, mailer and Render values match.</p>
+<div id="no-integrations" class="note" hidden>You're deploying the core dashboard. No additional integration setup is needed.</div>
+<div id="tablet-section" hidden>
+<h2>LibCal tablets</h2>
+<div id="remote-section" hidden>
+<div class="note warn">Tablet code is visible to browsers loading the customized page. Tokens restrict the remote API but are not device authentication. Enable remote features only on controlled, institutionally approved displays. Never send personal or disciplinary information to tablets.</div>
+<label class="check"><input id="controlledTablets" type="checkbox"><span>I have an approved controlled tablet environment.</span></label>
+<div class="grid">
+<div class="full"><label for="spaceIds">Tablet space/item IDs</label><input id="spaceIds" placeholder="12345, 12346, 12347"><small>Use individual LibCal item IDs, not category or location IDs. One unique polling token is generated per ID.</small></div>
+<div class="full"><label for="tabletOrigin">Tablet HTTPS origin (optional)</label><input id="tabletOrigin" type="url" placeholder="Defaults to your LibCal base URL"></div>
+<div class="full" id="presets-section" hidden><label for="presets">Staff message presets (one Label | Message per line)</label><textarea id="presets" rows="4"></textarea><small>Only generic messages; no names or patron details.</small></div>
+</div>
+</div>
+<details open><summary>Tablet display and reservation warnings</summary>
+<div class="grid">
+<div><label for="displayTitle">Display title</label><input id="displayTitle" value="Space Display" maxlength="80"></div>
+<div><label for="warningMinutes">Automatic warning minutes</label><input id="warningMinutes" value="10, 5, 2"><small>Leave blank to turn off local warnings.</small></div>
+<label class="check"><input id="hideNativeControls" type="checkbox"><span>Hide native check-in/out buttons</span></label>
+<label class="check"><input id="softRefresh" type="checkbox"><span>Enable soft refresh<small>Test on real displays before enabling.</small></span></label>
+<div class="full"><label for="imageUrl">Custom HTTPS branding image (optional)</label><input id="imageUrl" type="url" placeholder="Keep native QR code when blank"></div>
+<div class="full"><label for="imageAlt">Branding image description</label><input id="imageAlt" maxlength="200" value="Reservation information"></div>
+<div class="full"><label for="messageTitle">Message title</label><input id="messageTitle" maxlength="80" value="Message from library staff"></div>
+<div class="full"><label for="overtimeMessage">Overtime message</label><input id="overtimeMessage" maxlength="350" value="Your reservation has ended. Please gather your belongings and leave the space promptly."></div>
+</div>
+</details>
+<details><summary>Weekly closing reminders (optional)</summary>
+<p class="hint">Set the final reservation end time and the notice for each applicable day. Leave both blank if there is no closing notice on that day. The tablet uses its local clock.</p>
+<div id="schedule"></div>
+<label for="closingReminder">Closing reminder</label><input id="closingReminder" maxlength="350" value="Please gather your belongings and leave promptly when your reservation ends.">
+</details>
+<div class="actions"><button type="button" id="preview-tablet">Prepare tablet code</button></div>
+<div id="tablet-output" class="output" hidden>
+<p>Choose an individual space to keep credentials scoped to its code. Use shared code only if all customized pages are controlled and you cannot configure spaces individually.</p>
+<label for="tablet-target">Tablet code for</label><select id="tablet-target"></select>
+<div class="actions"><button type="button" id="copy-tablet">Copy full customization</button><button type="button" id="download-tablet">Download HTML</button></div>
+<p>Back up your existing LibCal customization and paste the generated code into the dedicated test display. If the Render hostname changes, regenerate using the same wizard session.</p>
+</div>
+</div>
+<div id="incident-section" hidden>
+<h2>Incident mailer</h2>
+<p>Prepare a new, institutionally controlled Apps Script project before deploying Render. Email-only reports are sent to the named recipients.</p>
+<div class="grid"><div class="full"><label for="recipients">Approved incident email recipients</label><input id="recipients" placeholder="supervisor@yourlibrary.org, manager@yourlibrary.org"><small>Use authorized test recipients and synthetic reports first.</small></div>
+<div><label for="incidentTypes">Incident categories (one per line)</label><textarea id="incidentTypes" rows="6"></textarea></div>
+<div><label for="actionTypes">Actions taken (one per line)</label><textarea id="actionTypes" rows="6"></textarea></div>
+<label class="check"><input id="incidentNames" type="checkbox"><span>Include patron names in incident emails</span></label>
+<label class="check"><input id="incidentCards" type="checkbox"><span>Include card numbers in incident emails</span></label>
+</div>
+<div class="note warn">Incident descriptions can contain sensitive information. Keep protected data out of test emails, and enable patron fields only after institutional approval.</div>
+<ol class="steps">
+<li><a href="https://script.google.com/home" target="_blank" rel="noopener noreferrer">Create a new Google Apps Script project</a>. Replace its Code.gs with the provided source. Optionally use the included minimal-scope manifest.</li>
+<li>Open Project Settings → Script Properties. Generate and copy the four property values below; the secret must match the final Render configuration.</li>
+<li>Run <code>authorizeMailService</code> in the editor and authorize email sending.</li>
+<li>Deploy → New deployment → Web app. Execute as the dedicated sender account; allow access without an interactive Google login (usually Anyone, only if approved). The mailer independently authenticates signed requests.</li>
+<li>Paste the deployed <code>/exec</code> URL into this wizard. If anonymous web apps are prohibited, leave incident reporting disabled.</li>
+</ol>
+<div class="actions"><button type="button" id="copy-mailer">Copy Code.gs</button><button type="button" id="download-mailer">Download Code.gs</button><button type="button" id="download-manifest">Download manifest</button><button type="button" id="prepare-properties">Generate script properties</button></div>
+<div id="properties" class="output" hidden><p>Copy these exact properties into Apps Script. The secret is masked until explicitly copied or revealed.</p><div id="property-rows"></div></div>
+<label for="scriptUrl">Deployed Apps Script web app URL</label><input id="scriptUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec">
+</div>
+</section>
+<section data-panel="4" aria-labelledby="title-4" hidden>
+<h1 tabindex="-1" id="title-4">Deploy your configured dashboard</h1>
+<p class="sub">Your configuration passed the same checks used by the application. This does not yet test your live API credentials or mailer.</p>
+<div class="output"><h3>Configuration summary</h3><dl class="review-list" id="review"></dl></div>
+<h2>Initial Render Blueprint deployment</h2>
+<ol class="steps">
+<li>Open an authorized copy of the repository in Render and create a Blueprint using its <code>render.yaml</code> file. Choose the intended service name.</li>
+<li>Confirm the service is on the <strong>Free</strong> plan. In the initial config prompts, paste the value generated below into <code>SETUP_CONFIG_JSON</code>. Render generates a separate session secret.</li>
+<li>Approve the Blueprint. Verify the actual service URL and register its exact Google OAuth callback. If the URL differs from the planned one, go back and regenerate the tablet code with the actual address without reloading the wizard.</li>
+<li>Sign in and refresh the dashboard; confirm Diagnostics, send a synthetic incident or tablet message only if enabled, and test reservation actions with test bookings.</li>
+</ol>
+<div class="output"><h3>Private Render configuration</h3><p>Contains credentials and integration settings. Do not paste into GitHub or share it publicly.</p>
+<div class="actions"><button class="primary" id="copy-bundle" type="button">Copy SETUP_CONFIG_JSON</button><button type="button" id="download-bundle">Save private JSON</button><button type="button" id="download-env">Download private .env</button></div>
+<p class="hint">For an ordinary new Render Web Service instead of a Blueprint, use the private .env export and the build/start settings in the deployment guide. Keep this file out of Git.</p></div>
+<div class="note">Free services may spin down and share the workspace's monthly usage allowance. Queues and chime counts reset on restart. Keep additional test tablets connected only while testing.</div>
+<p class="hint">Already running an installation? Existing individual environment variables override this bundle. Do not replace the live service's session secret, tablet tokens or mailer secret unintentionally; follow the upgrade guide.</p>
+</section>
+<div id="copy-fallback" class="output" hidden><label for="copy-text">Copy manually (clipboard unavailable or reveal requested)</label><textarea id="copy-text" readonly rows="5" spellcheck="false"></textarea><div class="actions"><button type="button" id="hide-copy">Hide value</button></div></div>
+</div>
+<div id="error" class="error" role="alert" hidden></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<footer><button type="button" id="back" hidden>Back</button><button type="button" id="restart" hidden>Start over</button><button type="button" id="next" class="primary">Continue</button></footer>
+</form>
+</main>
+</div>
+<!--SETUP_SCRIPT-->
+</body>
+</html>
