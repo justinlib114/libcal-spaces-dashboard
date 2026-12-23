@@ -7,13 +7,14 @@ coverage/
 .DS_Store
 *.local
 .browser-smoke.cjs
-# Each installation's actual tablet tokens/customization and credentials.
-tablet-customization.local.html
-credentials.json
 
-# Offline installer outputs (private; never commit).
-libcal-spaces-setup.env
-libcal-setup-properties.txt
-libcal-tablet-*.local.html
+# Installation-specific credentials and tablet customization.
+tablet-customization.local*.html
+credentials*.json
+
+# Private offline installer outputs.
+libcal-spaces-setup*.env
+libcal-setup-properties*.txt
+libcal-tablet-*.local*.html
 libcal-spaces-complete-setup*.json
 libcal-setup-config*.json
