@@ -108,17 +108,13 @@ or activity otherwise permitted by applicable law.
 
 6. Existing rights and third-party components
 
-This License is prospective. It does not revoke, narrow, or replace
-rights previously granted under the MIT License or any other valid
-license. Earlier MIT-licensed material remains available under the
-terms of the original MIT grant, including where that material is
-unchanged in later releases. The prior MIT license text is preserved
-at licenses/MIT-beta.3.txt.
-
-A change of release number or license notice alone does not make
-previously MIT-licensed code subject to new restrictions. The terms
-of this License govern only material and rights actually offered
-under it and not already independently authorized to the recipient.
+This License applies prospectively. It does not revoke, narrow, or
+replace valid permissions previously granted, including for material
+that remains unchanged in a later release. The applicable historical
+license notice is preserved at licenses/MIT-beta.3.txt. A change of
+version number or license notice does not withdraw existing rights.
+This License governs only material and rights offered under it for
+which no other permission already applies.
 
 Third-party libraries, assets, and other components are governed by
 their applicable separate licenses. Nothing in this License overrides
@@ -152,8 +148,8 @@ compliance with institutional policies and applicable law.
 Permissions under this License in Covered Material terminate upon
 material violation of its conditions, subject to any mandatory legal
 protections. Licensor may reinstate those permissions in writing.
-Termination does not affect separately granted rights, including
-rights under the legacy MIT License, or rights that arise under law.
+Termination does not affect separately granted rights or rights that
+arise under law.
 If any provision is unenforceable, the remaining provisions are to
 apply to the extent permitted by applicable law.
 

@@ -70,14 +70,9 @@ Only an authorized representative of the copyright holder can grant
 new commercial rights. No fee schedule or binding offer is made in
 this document.
 
-## Previously licensed material
-
-The earlier beta.3 project snapshot was made available under the
-[MIT License](licenses/MIT-beta.3.txt). Existing MIT permissions,
-including commercial rights, are not revoked. Unchanged MIT-licensed
-material is not newly restricted merely because it appears in a later
-package. Independent implementations and use otherwise authorized by
-applicable law are also outside these restrictions.
+Separate licensing is required only for material and rights for which the
+copyright holder's permission is necessary. Existing permissions, independent
+implementations, and use otherwise authorized by applicable law are unaffected.
 
 The project is an independent integration. It is not affiliated with
 or endorsed by Springshare. The applicable license and any separately
