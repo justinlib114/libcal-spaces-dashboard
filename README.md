@@ -6,7 +6,7 @@ Originally developed at Greenburgh Public Library, this application brings reser
 
 This is an unofficial integration, not an official Springshare product.
 
-**Version 0.1.0-beta.3 — Public Beta**
+**Version 0.1.0-beta.4 — Public Beta**
 
 This is a public beta intended for evaluation and pilot deployments, not a certified production release. Validate using a separate test LibCal category and test staff accounts before allowing real patron records or production write actions.
 
@@ -35,6 +35,8 @@ reporting tools.
 Tablets and incident reporting are entirely optional.
 
 **Built for libraries, by a library.**
+
+The library-community model keeps qualifying library deployments free, including contractor-assisted installation. Commercial product integration of newly licensed material requires separate written permission. See [licensing](#license) and [commercial licensing](COMMERCIAL_LICENSING.md).
 
 ### Ready to get started?
 
@@ -878,14 +880,38 @@ Do not replace existing credentials simply to migrate to a newer version of the 
 
 ## License
 
-LibCal Spaces Dashboard is open-source software released under the
-[MIT License](LICENSE).
-
 Copyright (c) 2026 Greenburgh Public Library.
 
-Libraries and other institutions are welcome to use, modify, deploy, and
-contribute to this project under the terms of the license. Preserve applicable
-third-party license and attribution notices.
+The [Library Community License](LICENSE) keeps the dashboard free for
+any library using it for its own operations, while reserving commercial
+product rights in newly licensed material. New material offered under
+these terms is source-available, rather than open source in the formal
+licensing sense.
+
+- Public, academic, school, special, private, nonprofit, and for-profit
+  libraries may deploy, customize, and operate their own installations
+  without paying a software license fee.
+- Libraries may hire IT consultants or contractors to install or maintain
+  dedicated library-controlled deployments, subject to the license.
+- Library-to-library sharing of permitted customizations is welcome
+  under the same terms and applicable notices.
+- Vendors wishing to integrate newly licensed material into commercial
+  software, hosted products, or paid software offerings must obtain
+  separate written permission when the copyright holder's authorization
+  is required. See [commercial licensing](COMMERCIAL_LICENSING.md).
+
+### Earlier MIT-licensed material
+
+The project previously made version 0.1.0-beta.3 available under the MIT
+License. The original [MIT license text](licenses/MIT-beta.3.txt) is preserved.
+The [repository snapshot before the licensing transition](https://github.com/justinlib114/libcal-spaces-dashboard/commit/aaf8e3f19504ddfad3034addb882de0d29ce78a4)
+identifies the previously available code. This transition does not revoke
+or restrict valid MIT permissions, including commercial use of prior
+MIT-licensed material that remains unchanged. The beta.4
+transition itself does not introduce new application functionality or
+create exclusive rights in previously licensed code.
+
+Preserve applicable third-party license and attribution notices.
 
 This application is provided as-is, without warranty. Institutions are
 responsible for reviewing its suitability, security, privacy, and compliance
