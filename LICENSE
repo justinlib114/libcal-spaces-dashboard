@@ -1,21 +1,160 @@
-MIT License
+LIBCAL SPACES DASHBOARD LIBRARY COMMUNITY LICENSE
+Version 1.0
 
 Copyright (c) 2026 Greenburgh Public Library
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Scope and definitions
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+"Licensor" means Greenburgh Public Library, to the extent it owns or is
+authorized to license the applicable rights.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+"Covered Material" means the copyrightable software, documentation and
+other original material expressly offered by Licensor under this License.
+It includes modifications and derivative works of such material only to
+the extent that rights under this License are required. It does not
+include third-party material separately licensed to recipients.
+
+"Eligible Library" means an organization, institution, or organizational
+unit that operates a bona fide library as a service to its community,
+members, students, employees or patrons. Public, academic, school,
+special, private, governmental, nonprofit and for-profit libraries
+qualify when using the software for their own library operations.
+A software vendor is not an Eligible Library merely because its
+customers are libraries.
+
+"Library Use" means the operation of an Eligible Library's own library
+services, including reservation management, staff workflows, patron
+communications, testing, training, and related administration. It does
+not include offering the Covered Material as a software product or
+managed software service to other organizations.
+
+2. Free library permission
+
+Subject to this License, Licensor grants each Eligible Library a
+nonexclusive, worldwide, royalty-free copyright license to reproduce,
+install, execute, display, modify and adapt the Covered Material for
+Library Use, and to distribute it as permitted by Section 4.
+
+An Eligible Library may permit its staff, volunteers and patrons to
+interact with its own deployment as appropriate for their roles.
+It may operate the deployment on its own premises or through ordinary
+third-party infrastructure or cloud hosting. Library Use does not cease
+to qualify merely because the library charges ordinary membership,
+reservation or other library-service fees.
+
+No software license fee is required for qualifying Library Use.
+
+3. Contractors and ordinary infrastructure
+
+An Eligible Library may engage an employee, volunteer, IT consultant or
+contractor (paid or unpaid) to install, configure, host on ordinary
+infrastructure, maintain or adapt that library's dedicated deployment,
+solely on the library's behalf and under its direction.
+
+The contractor may exercise the rights needed to perform those services
+for that library, subject to the same conditions and only for that
+purpose. The contractor may charge for its labor and ordinary
+infrastructure services. The library and contractor must not use this
+permission to resell the Covered Material, incorporate it into a vendor
+product, sublicense it commercially, offer a vendor-managed software
+product to customers, or otherwise exercise rights reserved under
+Section 5.
+
+This section does not prohibit standard cloud or infrastructure
+providers from charging ordinary hosting fees for a library-controlled
+installation.
+
+4. Sharing and attribution
+
+Anyone may reproduce and share unmodified Covered Material without a
+software license or access fee for the purpose of making it available
+for Library Use or license evaluation. Eligible Libraries may also
+publish and share their modifications for those same purposes, to the
+extent they have the rights to do so.
+
+Copies and distributions must retain the applicable copyright and
+attribution notices, this License, the historical license notices
+described in Section 6, and all applicable third-party notices.
+Distributors of modified material must identify their modifications
+and make the portions derived from the Covered Material available
+under this License, without additional restrictions on its permitted
+Library Use. Recipients receive rights in Covered Material directly
+from Licensor, not a right to commercial sublicense it.
+
+A person or organization may inspect and evaluate the Covered Material
+solely to assess suitability for Library Use or to seek a separate
+license; this evaluation permission does not authorize commercial
+production use or integration.
+
+5. Commercial product rights reserved
+
+Except for the specific permissions in Sections 2 through 4, no rights
+are granted to reproduce, adapt, distribute, incorporate, bundle,
+resell, white-label, commercially sublicense, or provide the Covered
+Material as part of a commercial software product, platform, add-on,
+subscription, software-as-a-service offering, or comparable commercial
+offering for other organizations.
+
+An organization wishing to exercise such rights in Covered Material
+must first obtain separate written authorization from Licensor.
+Licensor may choose to negotiate a commercial license, including its
+fees, scope, attribution, support, and other terms. No such agreement
+or price is implied by this License.
+
+This provision concerns use of Covered Material for which Licensor's
+permission is required. It does not restrict independently developed
+software, unprotected ideas, use authorized by another valid license,
+or activity otherwise permitted by applicable law.
+
+6. Existing rights and third-party components
+
+This License is prospective. It does not revoke, narrow, or replace
+rights previously granted under the MIT License or any other valid
+license. Earlier MIT-licensed material remains available under the
+terms of the original MIT grant, including where that material is
+unchanged in later releases. The prior MIT license text is preserved
+at licenses/MIT-beta.3.txt.
+
+A change of release number or license notice alone does not make
+previously MIT-licensed code subject to new restrictions. The terms
+of this License govern only material and rights actually offered
+under it and not already independently authorized to the recipient.
+
+Third-party libraries, assets, and other components are governed by
+their applicable separate licenses. Nothing in this License overrides
+those terms or grants rights that Licensor does not control.
+
+7. Names, marks, and endorsement
+
+No permission to use the names, trademarks, service marks or logos of
+Licensor, Springshare or others to imply affiliation, sponsorship or
+endorsement is granted. Accurate identification and attribution are
+permitted to the extent allowed by law. No patent license is expressly
+granted by this License.
+
+8. No warranty or obligation to support
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COVERED MATERIAL
+IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. LICENSOR AND CONTRIBUTORS HAVE NO
+OBLIGATION TO MAINTAIN, SUPPORT OR UPDATE IT. TO THE MAXIMUM EXTENT
+PERMITTED BY APPLICABLE LAW, LICENSOR AND CONTRIBUTORS SHALL NOT BE
+LIABLE FOR CLAIMS, DAMAGES OR OTHER LIABILITY ARISING FROM USE OF THE
+COVERED MATERIAL, WHETHER IN CONTRACT, TORT OR OTHERWISE.
+
+Deploying organizations remain responsible for evaluating suitability,
+privacy, security, accessibility, licensing of dependent services, and
+compliance with institutional policies and applicable law.
+
+9. Termination and preservation of rights
+
+Permissions under this License in Covered Material terminate upon
+material violation of its conditions, subject to any mandatory legal
+protections. Licensor may reinstate those permissions in writing.
+Termination does not affect separately granted rights, including
+rights under the legacy MIT License, or rights that arise under law.
+If any provision is unenforceable, the remaining provisions are to
+apply to the extent permitted by applicable law.
+
+For licensing requests, see COMMERCIAL_LICENSING.md.

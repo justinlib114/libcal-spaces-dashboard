@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.0-beta.4 — library-community licensing transition
+
+- Free library-use terms for future newly licensed material,
+  with contractor-assisted library deployments expressly permitted.
+- Separate written permission for commercial product integration
+  of newly licensed material where copyright permission is required.
+- Preserve the original MIT license and existing MIT permissions, including
+  for unchanged material in later versions.
+- Update documentation, contribution policy, and package metadata.
+- No application, installation wizard, dependency, configuration, or
+  integration behavior changes. Prior functional test results were for beta.3.
+
 ## 0.1.0-beta.3 — reusable configuration editor
 
 - Import beta.2 Render JSON from a file or pasted value, or reopen a complete editor backup.

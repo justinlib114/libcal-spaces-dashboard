@@ -1,4 +1,4 @@
-# Guided cloud installation (beta.3)
+# Guided cloud installation (beta.3 and later)
 
 The installation wizard replaces most hand-edited variables and integration code
 with one guided process. It generates configuration for an independent library
