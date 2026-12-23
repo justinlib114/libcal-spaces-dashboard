@@ -6,9 +6,9 @@ Originally developed at Greenburgh Public Library, this application brings reser
 
 This is an unofficial integration, not an official Springshare product.
 
-**Version 0.1.0-beta.3 — Development Preview**
+**Version 0.1.0-beta.3 — Public Beta**
 
-This package is not yet a verified production release. Validate using a separate test LibCal category and test staff accounts before allowing real patron records or production write actions.
+This is a public beta intended for evaluation and pilot deployments, not a certified production release. Validate using a separate test LibCal category and test staff accounts before allowing real patron records or production write actions.
 
 ## TL;DR
 
@@ -621,7 +621,7 @@ Render automatically generates a separate `SESSION_SECRET`.
 
 There is no need to manually enter each individual application environment variable when using the guided installation method.
 
-While this repository is private, deployment requires authorized repository access and the appropriate Render GitHub integration permissions.
+Render must have access to the selected GitHub repository. If you deploy from a private copy, grant the appropriate Render GitHub integration permissions.
 
 Review Render's current pricing, usage limits, and free instance restrictions before approving deployment.
 
@@ -866,24 +866,30 @@ Do not replace existing credentials simply to migrate to a newer version of the 
 - [x] Complete installation backups
 - [x] Selective credential rotation
 - [x] Automated validation tests
+- [x] Initial live functional testing at the originating library
 
 ### Planned and Pending
 
-- [ ] Complete end-to-end integration testing
+- [ ] Expanded end-to-end testing across independent library deployments
 - [ ] Expanded tablet and browser compatibility testing
 - [ ] External library pilot testing
-- [ ] Public release
+- [ ] Stable release following beta feedback
 - [ ] Supported on-premises deployment
 
-## Publication and Licensing
+## License
 
-This development preview was prepared from the original Greenburgh Public Library implementation.
+LibCal Spaces Dashboard is open-source software released under the
+[MIT License](LICENSE).
 
-It is not yet licensed for public redistribution.
+Copyright (c) 2026 Greenburgh Public Library.
 
-Institutional approval, software ownership review, third-party attribution, and dependency licensing must be addressed before public publication.
+Libraries and other institutions are welcome to use, modify, deploy, and
+contribute to this project under the terms of the license. Preserve applicable
+third-party license and attribution notices.
 
-See [LICENSE_PENDING.md](LICENSE_PENDING.md).
+This application is provided as-is, without warranty. Institutions are
+responsible for reviewing its suitability, security, privacy, and compliance
+with applicable policies before production use.
 
 ## Contributing
 
