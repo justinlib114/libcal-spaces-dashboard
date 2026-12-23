@@ -13,6 +13,7 @@ credentials.json
 
 # Offline installer outputs (private; never commit).
 libcal-spaces-setup.env
-libcal-setup-config.json
 libcal-setup-properties.txt
 libcal-tablet-*.local.html
+libcal-spaces-complete-setup*.json
+libcal-setup-config*.json
