@@ -13,27 +13,8 @@ services:
         value: production
       - key: SKIP_INSTALL_DEPS
         value: "true"
-      - key: LIBRARY_NAME
-        sync: false
-      - key: LIBRARY_TIME_ZONE
-        sync: false
-      - key: LIBCAL_BASE_URL
-        sync: false
-      - key: LIBCAL_CLIENT_ID
-        sync: false
-      - key: LIBCAL_CLIENT_SECRET
-        sync: false
-      - key: LIBCAL_LOCATION_ID
-        sync: false
-      - key: LIBCAL_CATEGORY_ID
-        sync: false
-      - key: GOOGLE_CLIENT_ID
-        sync: false
-      - key: GOOGLE_CLIENT_SECRET
-        sync: false
-      - key: GOOGLE_WORKSPACE_DOMAIN
-        sync: false
-      - key: ALLOWED_STAFF_EMAILS
+      # Paste the single private JSON value produced by setup/index.html.
+      - key: SETUP_CONFIG_JSON
         sync: false
       - key: SESSION_SECRET
         generateValue: true

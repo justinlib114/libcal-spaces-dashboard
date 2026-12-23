@@ -1,5 +1,9 @@
 # Optional incident email integration
 
+**New installation:** the [offline wizard](../../docs/guided-installation.md)
+generates the ready-to-paste configuration, credentials and matching Render settings
+before the initial deployment. The manual setup below remains supported.
+
 This is a separate Google Apps Script Web App. It accepts only HMAC-signed reports,
 validates authorized recipients against its own configuration, and emails designated
 staff. There is no incident database. Do not activate with real patron information
