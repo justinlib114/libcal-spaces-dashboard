@@ -214,3 +214,227 @@ test("Browser DOM: full wizard prepares tablet code and script properties before
     assert.equal(b.errors.length,0);
   } finally {b.dom.window.close();}
 });
+
+const richInput = {
+  ...example, chimes:true,messages:true,incidents:true,localTablet:true,
+  hideNativeControls:true,softRefresh:true,displayTitle:"Example Room Display",
+  messageTitle:"Message from staff",imageUrl:"https://example.org/brand.png",
+  imageAlt:"Library branding",incidentNames:true,logNames:true,embed:true,cardDisplay:"masked",
+  cardField:"q12345",tabletOrigin:"https://tablet.example.org",warningMinutes:"15, 5, 2",
+  schedule:[{end:"16:30",notice:"Sunday closing."},{end:"20:00",notice:"Monday closing."},
+    {},{end:"20:00",notice:"Wednesday closing."},{},{},{}]
+};
+const restore = (text,defaults={...richInput,chimes:false,messages:false,incidents:false,localTablet:false,
+  dashboardUrl:"",spaceIds:"",controlledTablets:false,displayTitle:"Space Display",schedule:[]}) =>
+  m.restoreSetup(text,webcrypto,loadConfig,defaults);
+test("Beta.2 deployment JSON restores all active integration credentials; missing local preferences and origin are explicit",()=>{
+  const original=result(richInput);
+  const imported=restore(original.bundle);
+  assert.equal(imported.kind,"deployment");
+  assert.equal(imported.tabletPreferencesKnown,false);
+  assert.equal(imported.input.dashboardUrl,""); // host-generated URL wasn't in beta.2 JSON
+  assert.equal(imported.input.controlledTablets,false);
+  assert.equal(imported.secrets.session,null);
+  assert.equal(imported.secrets.peekSpace("101"),original.parsed.tabletTokens.get("101"));
+  assert.equal(imported.secrets.incident,original.parsed.incident.secret);
+  assert.equal(imported.input.cardDisplay,"masked");
+  assert.equal(imported.input.logNames,true);
+  assert.equal(imported.input.googleSecret,richInput.googleSecret);
+  const edited=result({...imported.input,dashboardUrl:richInput.dashboardUrl,controlledTablets:true,
+    libraryName:"Renamed Library"},imported.secrets);
+  assert.equal(edited.parsed.libraryName,"Renamed Library");
+  assert.deepEqual(edited.parsed.tabletTokens,original.parsed.tabletTokens);
+  assert.equal(edited.parsed.incident.secret,original.parsed.incident.secret);
+  assert.equal(edited.envFile,null); // do not generate or export a replacement SESSION_SECRET
+  assert.equal(edited.parsed.privacy.logNames,true);
+});
+test("Complete setup backup restores every preference including weekly closing schedules and canonical origin",()=>{
+  const secrets=newSecrets();
+  const input={...richInput,customOrigin:true,dashboardUrl:"https://spaces.example.org"};
+  const initial=result(input,secrets);
+  const backup=m.makeBackup(input,secrets,loadConfig);
+  const saved=JSON.parse(backup);
+  assert.equal(saved.format,"libcal-spaces-editor");
+  assert.equal(saved.version,1);
+  assert.ok(!backup.includes(secrets.session)); // Render credential separate
+  assert.throws(()=>loadConfig({SETUP_CONFIG_JSON:backup,SESSION_SECRET:"s".repeat(64),RENDER_EXTERNAL_URL:input.dashboardUrl}));
+  const reopened=restore(backup);
+  assert.equal(reopened.kind,"complete");
+  assert.equal(reopened.tabletPreferencesKnown,true);
+  const rebuilt=result(reopened.input,reopened.secrets);
+  assert.deepEqual(rebuilt.tablet,initial.tablet);
+  assert.deepEqual(rebuilt.properties,initial.properties);
+  assert.deepEqual(rebuilt.settings,initial.settings);
+  assert.equal(reopened.secrets.session,null);
+  assert.equal(reopened.input.schedule[0].end,"16:30");
+});
+test("Complete backups keep disabled or removed spaces' tokens and incident secret for future re-enablement",()=>{
+  const secrets=newSecrets();
+  const initial=result(richInput,secrets);
+  const disabled={...richInput,chimes:false,messages:false,incidents:false,localTablet:false,spaceIds:"101"};
+  const backup=m.makeBackup(disabled,secrets,loadConfig);
+  const reopened=restore(backup);
+  assert.equal(reopened.input.incidents,false);
+  assert.equal(reopened.input.chimes,false);
+  assert.equal(reopened.secrets.peekSpace("202"),initial.parsed.tabletTokens.get("202"));
+  assert.equal(reopened.secrets.incident,initial.parsed.incident.secret);
+  const enabled=result({...reopened.input,incidents:true,chimes:true,messages:true,spaceIds:"101,202,303"},reopened.secrets);
+  assert.equal(enabled.parsed.tabletTokens.get("101"),initial.parsed.tabletTokens.get("101"));
+  assert.equal(enabled.parsed.tabletTokens.get("202"),initial.parsed.tabletTokens.get("202"));
+  assert.match(enabled.parsed.tabletTokens.get("303"),/^[a-f0-9]{64}$/);
+  assert.equal(enabled.parsed.incident.secret,initial.parsed.incident.secret);
+});
+test("Rotation is selective and preserved on subsequent save/reopen",()=>{
+  const secrets=newSecrets();
+  const initial=result(richInput,secrets);
+  const first=restore(m.makeBackup(richInput,secrets,loadConfig));
+  first.secrets.rotateSpace("101");
+  const one=result(first.input,first.secrets);
+  assert.notEqual(one.parsed.tabletTokens.get("101"),initial.parsed.tabletTokens.get("101"));
+  assert.equal(one.parsed.tabletTokens.get("202"),initial.parsed.tabletTokens.get("202"));
+  assert.equal(one.parsed.incident.secret,initial.parsed.incident.secret);
+  first.secrets.rotateIncident();
+  const two=result(first.input,first.secrets);
+  assert.notEqual(two.parsed.incident.secret,one.parsed.incident.secret);
+  assert.deepEqual(two.parsed.tabletTokens,one.parsed.tabletTokens);
+  const reopened=restore(m.makeBackup(first.input,first.secrets,loadConfig));
+  const final=result(reopened.input,reopened.secrets);
+  assert.deepEqual(final.parsed.tabletTokens,two.parsed.tabletTokens);
+  assert.equal(final.parsed.incident.secret,two.parsed.incident.secret);
+});
+test("Beta.2 generated individual or shared tablet code restores display preferences without copying or executing scripts",()=>{
+  const original=result(richInput);
+  const imported=restore(original.bundle);
+  for (const code of [m.renderTablet(template,original.tablet,"101"),m.renderTablet(template,original.tablet)]) {
+    const restored=m.restoreTabletPreferences(code,imported.input,imported.secrets);
+    const rebuilt=result({...restored,controlledTablets:true},imported.secrets);
+    assert.deepEqual(rebuilt.tablet,original.tablet);
+    assert.equal(restored.dashboardUrl,richInput.dashboardUrl);
+  }
+  const wrongTokens=result(richInput);
+  assert.throws(()=>m.restoreTabletPreferences(m.renderTablet(template,wrongTokens.tablet),imported.input,imported.secrets),/do not match/);
+  assert.throws(()=>m.restoreTabletPreferences(m.renderTablet(template,original.tablet),{...imported.input,dashboardUrl:"https://wrong.example.org"},imported.secrets),/URLs differ/);
+  assert.throws(()=>m.restoreTabletPreferences("window.SpacesTabletConfig = function(){ throw new Error('bad'); };",imported.input,imported.secrets),/wizard/);
+});
+test("Local-only tablet preferences can be restored without enabling remote features",()=>{
+  const initial=result({...example,localTablet:true,hideNativeControls:true,displayTitle:"Local display"});
+  const imported=restore(initial.bundle);
+  const restored=m.restoreTabletPreferences(m.renderTablet(template,initial.tablet),{...imported.input,dashboardUrl:example.dashboardUrl},imported.secrets);
+  const final=result(restored,imported.secrets);
+  assert.equal(restored.localTablet,true);
+  assert.deepEqual(final.tablet,initial.tablet);
+  assert.equal(final.parsed.features.chimes,false);
+  assert.equal(final.parsed.features.messages,false);
+});
+test("Import rejects unknown keys, corrupt credentials, incomplete active maps, invalid schedules and unsupported files without exposing secrets",()=>{
+  const secrets=newSecrets(),initial=result(richInput,secrets);
+  const backup=JSON.parse(m.makeBackup(richInput,secrets,loadConfig));
+  for(const invalid of [
+    null,{}, {version:2,settings:{}},
+    { ...backup,version:2 },
+    { ...backup,editor:{...backup.editor,unknown:"private-credential"} },
+    { ...backup,credentials:{...backup.credentials,tabletTokens:{"101":"private-credential"}} },
+    { ...backup,credentials:{...backup.credentials,tabletTokens:{}} },
+    { ...backup,credentials:{...backup.credentials,incidentSecret:null} },
+    { ...backup,editor:{...backup.editor,schedule:[{end:"25:00",notice:"private-credential"}]} },
+    {version:1,settings:{...initial.settings,PORT:"private-credential"}}
+  ]) assert.throws(()=>restore(JSON.stringify(invalid)),e=>!e.message.includes("private-credential"));
+  assert.throws(()=>restore("not JSON private-credential"),e=>!e.message.includes("private-credential"));
+});
+test("Existing empty presets and imported custom labels survive the editor",()=>{
+  const initial=result({...richInput,presets:""});
+  const imported=restore(initial.bundle);
+  const final=result({...imported.input,dashboardUrl:richInput.dashboardUrl,controlledTablets:true},imported.secrets);
+  assert.deepEqual(final.parsed.presets,[]);
+  assert.deepEqual(final.parsed.incidentTypes,initial.parsed.incidentTypes);
+});
+test("Browser DOM: import existing deployment, preserve tokens, rotate only explicit selections and export an updated bundle",()=>{
+  const initial=result(richInput);
+  const b=browser();
+  try {
+    b.enter("import-json",initial.bundle);
+    b.click("import-paste");
+    assert.equal(b.$("libraryName").value,richInput.libraryName,b.$("error").textContent);
+    assert.equal(b.$("import-json").value,"");
+    assert.equal(b.$("dashboardUrl").value,"");
+    b.enter("dashboardUrl",richInput.dashboardUrl);
+    b.click("next");assert.ok(b.visible(1));
+    b.click("next");assert.ok(b.visible(2));
+    assert.ok(b.$("logNames").checked);
+    b.click("next");assert.ok(b.visible(3));
+    b.enter("controlledTablets",true);
+    assert.equal(b.$("rotate-tablet").disabled,false);
+    b.$("rotate-tablet-id").value="101";
+    // Cancel confirmation: must not rotate.
+    b.dom.window.confirm=()=>false;
+    b.click("rotate-tablet");
+    b.click("next");assert.ok(b.visible(4),b.$("error").textContent);
+    b.click("copy-bundle");
+    const unchanged=JSON.parse(b.$("copy-text").value).settings;
+    assert.deepEqual(JSON.parse(unchanged.TABLET_TOKENS_JSON),Object.fromEntries(initial.parsed.tabletTokens));
+    assert.equal(unchanged.POD_INCIDENT_SHARED_SECRET,initial.parsed.incident.secret);
+    assert.equal(b.$("download-env").hidden,true);
+    assert.equal(b.$("existing-deploy").hidden,false);
+    assert.equal(b.$("new-deploy").hidden,true);
+    b.click("back");
+    b.dom.window.confirm=()=>true;
+    b.$("rotate-tablet-id").value="101";
+    b.click("rotate-tablet");
+    b.click("rotate-incident");
+    b.click("next");assert.ok(b.visible(4),b.$("error").textContent);
+    b.click("copy-bundle");
+    const changed=JSON.parse(b.$("copy-text").value).settings;
+    const tokenMap=JSON.parse(changed.TABLET_TOKENS_JSON);
+    assert.notEqual(tokenMap["101"],initial.parsed.tabletTokens.get("101"));
+    assert.equal(tokenMap["202"],initial.parsed.tabletTokens.get("202"));
+    assert.notEqual(changed.POD_INCIDENT_SHARED_SECRET,initial.parsed.incident.secret);
+    assert.equal(b.$("rotation-review").hidden,false);
+    assert.equal(b.errors.length,0);
+  } finally {b.dom.window.close();}
+});
+test("Browser DOM: complete setup file download and local file import restore all form settings without regenerating credentials",async()=>{
+  const b=browser(), reopened=browser();
+  try {
+    b.core();
+    for(const field of ["chimes","messages","incidents","localTablet"]) b.enter(field,true);
+    b.click("next");
+    for(const key of ["controlledTablets","spaceIds","recipients","scriptUrl","displayTitle","hideNativeControls","softRefresh","warningMinutes"]) b.enter(key,richInput[key]);
+    b.enter("schedule-end-1","20:00"); b.enter("schedule-notice-1","Monday closing.");
+    b.click("next");assert.ok(b.visible(4),b.$("error").textContent);
+    b.click("copy-bundle");
+    const original=JSON.parse(b.$("copy-text").value).settings;
+    let backupBlob;
+    b.dom.window.URL.createObjectURL=blob=>{backupBlob=blob;return "blob:setup-test";};
+    b.dom.window.URL.revokeObjectURL=()=>{};
+    b.dom.window.HTMLAnchorElement.prototype.click=function(){};
+    b.click("download-complete");
+    assert.ok(backupBlob);
+    const text=await new Promise((resolve,reject)=>{
+      const reader=new b.dom.window.FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsText(backupBlob);
+    });
+    const file=new reopened.dom.window.File([text],"setup.json",{type:"application/json"});
+    Object.defineProperty(reopened.$("setup-file"),"files",{value:[file],configurable:true});
+    reopened.$("setup-file").dispatchEvent(new reopened.dom.window.Event("change",{bubbles:true}));
+    // FileReader is asynchronous.
+    for(let i=0;i<30 && reopened.$("import-note").hidden;i++) await new Promise(r=>setTimeout(r,10));
+    assert.ok(!reopened.$("import-note").hidden,reopened.$("error").textContent);
+    assert.equal(reopened.$("dashboardUrl").value,example.dashboardUrl);
+    reopened.enter("not-deployed",true);
+    reopened.click("next"); reopened.click("next"); reopened.click("next");
+    assert.ok(reopened.visible(3),reopened.$("error").textContent);
+    assert.equal(reopened.$("displayTitle").value,richInput.displayTitle);
+    assert.equal(reopened.$("schedule-end-1").value,"20:00");
+    assert.equal(reopened.$("schedule-notice-1").value,"Monday closing.");
+    // Preview generated code and confirm an unchanged individual token.
+    reopened.click("preview-tablet");reopened.$("tablet-target").value="101";reopened.click("copy-tablet");
+    const tablet=extractConfig(reopened.$("copy-text").value);
+    assert.equal(tablet.tabletTokens["101"],JSON.parse(original.TABLET_TOKENS_JSON)["101"]);
+    reopened.click("next");assert.ok(reopened.visible(4),reopened.$("error").textContent);
+    assert.equal(reopened.$("new-deploy").hidden,false);
+    assert.equal(reopened.$("existing-deploy").hidden,true);
+    assert.equal(reopened.$("download-env").hidden,true);
+    reopened.click("copy-bundle");
+    assert.deepEqual(JSON.parse(reopened.$("copy-text").value).settings,original);
+    assert.equal(reopened.errors.length,0);
+  } finally {b.dom.window.close();reopened.dom.window.close();}
+});
