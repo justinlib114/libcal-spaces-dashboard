@@ -13,42 +13,7 @@ const DEFAULT_PRESETS = [
   ["Please keep your voices down and be mindful of others.", "Keep noise levels down"],
   ["The library will be closing shortly. Please gather your belongings.", "Library closing soon"]
 ];
-// The offline installer uses one private, versioned deployment value. The
-// whitelist excludes host-managed values (PORT, NODE_ENV), session secrets and
-// arbitrary process settings. Existing explicit environment variables win.
-const SETUP_KEYS = new Set([
-  "LIBRARY_NAME", "LIBRARY_TIME_ZONE", "LIBCAL_BASE_URL", "LIBCAL_CLIENT_ID",
-  "LIBCAL_CLIENT_SECRET", "LIBCAL_LOCATION_ID", "LIBCAL_CATEGORY_ID",
-  "APP_BASE_URL", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET",
-  "GOOGLE_WORKSPACE_DOMAIN", "ALLOWED_STAFF_EMAILS",
-  "SPACE_LABEL", "SPACES_LABEL", "ALLOW_LIBCAL_EMBED", "LIBCAL_TABLET_ORIGIN",
-  "ENABLE_CHECK_IN_OUT", "ENABLE_OVERTIME_INDICATORS", "ENABLE_OVERTIME_CHIMES",
-  "ENABLE_TABLET_MESSAGING", "ENABLE_INCIDENT_REPORTING", "TABLET_TOKENS_JSON",
-  "TABLET_MESSAGE_PRESETS_JSON", "POD_INCIDENT_SCRIPT_URL",
-  "POD_INCIDENT_SHARED_SECRET", "POD_INCIDENT_RECIPIENTS", "INCIDENT_TYPES_JSON",
-  "INCIDENT_ACTION_TYPES_JSON", "SHOW_PATRON_NAMES", "LIBRARY_CARD_DISPLAY",
-  "LIBCAL_CARD_FIELD", "LOG_PATRON_NAMES", "INCLUDE_INCIDENT_PATRON_NAMES",
-  "INCLUDE_INCIDENT_LIBRARY_CARDS"
-]);
-function mergeSetupConfig(env) {
-  const raw = String(env.SETUP_CONFIG_JSON ?? "").trim();
-  if (!raw) return env;
-  if (raw.length > 100000) throw new Error("SETUP_CONFIG_JSON is too large");
-  let bundle;
-  try { bundle = JSON.parse(raw); } catch { throw new Error("Invalid SETUP_CONFIG_JSON JSON"); }
-  const isObject = v => v && typeof v === "object" && !Array.isArray(v);
-  if (!isObject(bundle) || bundle.version !== 1 || !isObject(bundle.settings) ||
-      Object.keys(bundle).some(k => k !== "version" && k !== "settings"))
-    throw new Error("Invalid SETUP_CONFIG_JSON format; expected version 1 settings");
-  // Never echo unknown keys, raw JSON or credential values in startup errors.
-  for (const [key, val] of Object.entries(bundle.settings)) {
-    if (!SETUP_KEYS.has(key) || typeof val !== "string")
-      throw new Error("SETUP_CONFIG_JSON has an unsupported setting or value type");
-  }
-  return { ...bundle.settings, ...env };
-}
 function loadConfig(env = process.env) {
-  env = mergeSetupConfig(env);
   const value = (key, fallback = "") => String(env[key] ?? fallback).trim();
   const required = (key, fallback = "") => {
     const v = value(key) || fallback;

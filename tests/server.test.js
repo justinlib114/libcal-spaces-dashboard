@@ -5,23 +5,14 @@ const assert = require("node:assert/strict");
 const { createHmac } = require("node:crypto");
 const { dateKey } = require("../time");
 const { env, installTestEnv } = require("./fixtures");
-const optional = {
+installTestEnv({
   ENABLE_OVERTIME_CHIMES: "true", ENABLE_TABLET_MESSAGING: "true",
   ENABLE_INCIDENT_REPORTING: "true",
   TABLET_TOKENS_JSON: JSON.stringify({"101":"a".repeat(64),"102":"b".repeat(64)}),
   POD_INCIDENT_SCRIPT_URL: "https://script.google.com/macros/s/TEST/exec",
   POD_INCIDENT_SHARED_SECRET: "test-mail-secret-0123456789-abcdef",
   POD_INCIDENT_RECIPIENTS: "staff@example.org"
-};
-installTestEnv(optional);
-// Replay the same live HTTP/mocked upstream checks with the single Blueprint
-// value and no individual application settings, as a fresh wizard deploy.
-if (process.env.TEST_SETUP_BUNDLE === "true") {
-  const { SESSION_SECRET, ...settings } = {...env,...optional};
-  for (const key of Object.keys(settings)) delete process.env[key];
-  process.env.SETUP_CONFIG_JSON = JSON.stringify({version:1,settings});
-  process.env.SESSION_SECRET = SESSION_SECRET;
-}
+});
 let now = Date.now();
 let booking = {bookId:"test-booking",status:"Confirmed",eid:101,firstName:"Synthetic",lastName:"Patron",
   account:"FAKE-CARD-1234",email:"synthetic@example.org",check_in_code:"private-code",
@@ -39,7 +30,7 @@ require.cache[fetchPath].exports = async function mockFetch(url, options = {}) {
   const reply = body => ({ok:true,status:200,json:async()=>body,text:async()=>JSON.stringify(body)});
   if (u.origin === "https://script.google.com") {
     const envelope=JSON.parse(options.body);
-    assert.equal(envelope.signature,createHmac("sha256",optional.POD_INCIDENT_SHARED_SECRET).update(envelope.payload).digest("hex"));
+    assert.equal(envelope.signature,createHmac("sha256",process.env.POD_INCIDENT_SHARED_SECRET).update(envelope.payload).digest("hex"));
     incident = JSON.parse(envelope.payload);
     return reply({ok:true,reference:incident.reference});
   }

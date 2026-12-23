@@ -1,13 +1,11 @@
 # Render deployment guide (cloud)
 
 This is an independent, single-library deployment. There is no central service.
-The included Blueprint uses a Free web service, one Node.js process,
+The included Blueprint uses a paid Starter web service, one Node.js process,
 a public health check and automatic service deployments disabled. Confirm current
-pricing and the Free plan in your Render account before approving provisioning.
-Free instances are intended for evaluation: idle shutdown or restarts clear queues
-and can delay staff operations. Free instance hours are shared across a workspace;
-continuous tablet polling may use them quickly. Review bandwidth/build allowances
-and spend limits if a payment method is attached.
+pricing in your Render account before approving provisioning. Free instances are
+suitable only for evaluation: idle shutdown or restarts clear queues and can delay
+staff operations.
 
 ## Prerequisites
 
@@ -16,13 +14,6 @@ and spend limits if a payment method is attached.
 - A Google Workspace organization and authorized staff; an administrator may need
   to approve the OAuth application.
 - A test category or space with synthetic bookings; do not first test in production.
-
-## Recommended: use the offline setup wizard
-
-Open `setup/index.html` locally and follow the [guided installation](guided-installation.md).
-It collects the core settings, optional tablet and mailer integrations, and produces
-one `SETUP_CONFIG_JSON` value for a new Blueprint. The sections below explain the
-underlying account setup and the manual alternative.
 
 ## 1. Configure LibCal
 
@@ -49,11 +40,8 @@ pass authentication. Personal Gmail accounts and other domains are not supported
 
 In your Render dashboard, create a Blueprint from the repository root
 (`render.yaml`), or use the repository's Deploy to Render button once published.
-Review the single Free web service and cost. Paste the complete private JSON value
-from the wizard into the initial `SETUP_CONFIG_JSON` prompt, then approve the deployment.
-No individual feature variables are needed for a new wizard-based install. Render
-generates the session signing secret separately. If you prefer manual configuration,
-create a new Web Service instead and supply the individual variables.
+Review the single web service and cost, fill each initial environment prompt,
+and approve the deployment. Render generates the session signing secret.
 
 The Blueprint runs `npm ci --include=dev && npm test && npm prune --omit=dev` and starts `npm start`. For execution
 the application uses Render's automatically assigned `PORT`.
@@ -63,11 +51,8 @@ path to the base URL. Avoid proxying from a different origin.
 
 For plain manual Web Service provisioning, use Node runtime, Node 24.x,
 build command `npm ci --include=dev && npm test && npm prune --omit=dev`, start command `npm start`,
-health check `/ping`, one instance, the Free instance type, and either import
-the wizard's private .env export (where the environment import is available) or
-supply the individual variables listed in [configuration](configuration.md).
-Disable automatic service deploys. Do not replace an existing session secret with
-the one from the manual new-service export.
+health check `/ping`, one instance, and all required settings listed in
+[configuration](configuration.md). Disable automatic service deploys.
 
 ## 4. Register the exact OAuth redirect URI
 
@@ -93,12 +78,11 @@ If you want read-only testing initially, add ENABLE_CHECK_IN_OUT=false in Render
 Environment, save and deploy, then use synthetic bookings to validate.
 Enable write actions only once your department authorizes testing.
 
-## 6. Validate selected integrations
+## 6. Enable integrations separately
 
-The wizard prepares optional integrations before deployment. For an existing or
-manually configured service, set optional variables in Render Environment and
-redeploy after following the relevant guide. Do not add secrets or personalized
-tablet configurations to the public Git repository.
+Set optional variables in Render Environment and redeploy. Enable one integration
+at a time, after following its guide. Do not add secrets or personalized tablet
+configurations to the public Git repository.
 
 - [Tablet extension](../integrations/libcal-tablet/README.md)
 - [Incident email](../integrations/google-apps-script/README.md)
@@ -111,12 +95,7 @@ Blueprint synchronization in Render's Blueprint settings. Read release notes for
 any new environment variables: Render prompts for sync:false settings at initial
 deployment only, so upgrades may need variables added manually. Redeploy the chosen
 commit from Render or roll back to the prior tested deploy. Coordinate matching
-tablet code and Apps Script versions. The beta.2 Blueprint changes its initial
-prompts for NEW services only; existing individually configured services do not
-need to migrate. Explicit environment variables override the corresponding bundle
-settings. Do not blindly remove credentials or let automated Blueprint sync change
-a working service; follow the [upgrade notes](guided-installation.md#existing-deployments).
-In-memory state resets on every deployment.
+tablet code and Apps Script versions. In-memory state resets on every deployment.
 
 ## Official references
 

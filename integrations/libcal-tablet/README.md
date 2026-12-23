@@ -1,9 +1,5 @@
 # Optional LibCal tablet extension
 
-**New installation:** the [offline wizard](../../docs/guided-installation.md)
-generates the ready-to-paste configuration, credentials and matching Render settings
-before the initial deployment. The manual setup below remains supported.
-
 The complete, pasteable customization is [tablet-customization.html](tablet-customization.html).
 It retains the existing Safari audio unlock, alert priority, visual alerts, message
 acknowledgment and optional soft refresh mechanisms. Internal names are generalized.

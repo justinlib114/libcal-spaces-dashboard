@@ -3,15 +3,6 @@
 Use synthetic data, separate OAuth credentials and a non-production category.
 Keep backups of the existing tablet customization and mailer before changes.
 
-## Guided installation
-- [ ] Open the standalone setup page locally; it does not request external assets.
-- [ ] Configure only core features and confirm the single JSON prompt deploys.
-- [ ] Prepare a separate full-feature test configuration and compare generated
-  tablet tokens and mailer properties with the deployment settings.
-- [ ] Confirm the actual Render hostname and update OAuth redirect URI and tablet
-  customization if necessary, without accidentally rotating credentials.
-- [ ] Confirm no generated configuration or secrets enter Git or shared logs.
-
 ## Core dashboard
 - [ ] Deploy to a separate Render service. Health check returns OK.
 - [ ] OAuth succeeds for allowlisted staff and rejects unauthorized staff/domains.
