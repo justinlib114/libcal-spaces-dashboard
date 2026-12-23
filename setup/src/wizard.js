@@ -6,9 +6,14 @@ const $ = id => document.getElementById(id);
 const form = $("wizard");
 const panels = Array.from(document.querySelectorAll("[data-panel]"));
 const nav = Array.from(document.querySelectorAll("[data-step]"));
-const fields = Array.from(form.querySelectorAll("input[id],textarea[id],select[id]"));
+const fields = [...m.EDITOR_FIELDS,...m.EDITOR_FLAGS].map($);
 let current = 0;
 let furthest = 0;
+let imported = false;
+let dirty = false;
+let tabletPreferencesKnown = true;
+let rotatedSpaces = new Set();
+let incidentRotated = false;
 let secrets;
 try { secrets = m.createSecrets(window.crypto); }
 catch {
@@ -43,11 +48,21 @@ days.forEach((day, i) => {
 function state() {
   const result = {};
   fields.forEach(field => {
-    if (field.id === "copy-text" || field.id === "tablet-target") return;
     result[field.id] = field.type === "checkbox" ? field.checked : field.value;
   });
   result.schedule = days.map((_, i) => ({end: $("schedule-end-" + i).value, notice: $("schedule-notice-" + i).value}));
   return result;
+}
+const defaultInput = state();
+function setState(input) {
+  fields.forEach(field => {
+    if (field.type === "checkbox") field.checked = input[field.id];
+    else field.value = input[field.id];
+  });
+  days.forEach((_,i)=>{
+    $("schedule-end-"+i).value = input.schedule[i]?.end || "";
+    $("schedule-notice-"+i).value = input.schedule[i]?.notice || "";
+  });
 }
 function error(message) { $("error").textContent = message || ""; $("error").hidden = !message; }
 function status(message) { $("status").textContent = message || ""; }
@@ -92,7 +107,105 @@ function refreshSections() {
   $("presets-section").hidden = !s.messages;
   $("incident-section").hidden = !s.incidents;
   $("no-integrations").hidden = Boolean(tablet || s.incidents);
+  $("unknown-tablet").hidden = tabletPreferencesKnown;
+  refreshCredentialControls();
 }
+function refreshCredentialControls() {
+  const select = $("rotate-tablet-id");
+  const selected = select.value;
+  let ids = [];
+  try { ids = m.spaceIds(state().spaceIds); } catch {}
+  select.replaceChildren();
+  for (const id of ids) {
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = "Space " + id + (secrets.peekSpace(id) ? " — saved token" : " — new");
+    select.appendChild(option);
+  }
+  if (ids.includes(selected)) select.value=selected;
+  updateCredentialStatus();
+}
+function updateCredentialStatus() {
+  const selected = $("rotate-tablet-id").value;
+  const has = Boolean(selected && secrets.peekSpace(selected));
+  $("rotate-tablet").disabled = !has;
+  $("tablet-credential-status").textContent = has ? (rotatedSpaces.has(selected) ?
+    "New token prepared; replace this space's tablet code before testing." : "Existing token retained.") :
+    "New spaces receive a token when tablet code or deployment settings are prepared.";
+  $("rotate-incident").disabled = !secrets.hasIncident();
+  $("incident-credential-status").textContent = incidentRotated ?
+    "New secret prepared; copy the updated Apps Script property before testing." :
+    secrets.hasIncident() ? "Existing secret retained." : "A new secret will be generated when preparing the mailer.";
+}
+function clearPreviews() {
+  hideCopy();
+  $("tablet-output").hidden = true;
+  $("properties").hidden = true;
+  $("property-rows").replaceChildren();
+}
+function applyImport(value) {
+  const restored = m.restoreSetup(value,window.crypto,cfg.loadConfig,defaultInput);
+  if (dirty && !window.confirm("Replace the current unsaved wizard entries with this private configuration?")) return;
+  secrets = restored.secrets;
+  imported = true;
+  tabletPreferencesKnown = restored.tabletPreferencesKnown;
+  rotatedSpaces = new Set(); incidentRotated = false;
+  setState(restored.input);
+  dirty = false; furthest = 0;
+  clearPreviews(); refreshSections();
+  $("import-json").value = "";
+  $("restore-tablet-box").hidden = false;
+  $("not-deployed").checked = false;
+  $("restore-tablet-hint").textContent = tabletPreferencesKnown ?
+    "Your display preferences were restored from the complete setup. Optionally load a matching generated tablet HTML to replace those preferences." :
+    "Older Render JSON does not contain display preferences. Restore a matching wizard-generated tablet HTML if you saved it, or leave existing tablet code unchanged.";
+  $("import-note").textContent = restored.kind === "complete" ?
+    "Complete setup restored. Saved integration credentials were retained; keep your existing Render SESSION_SECRET." :
+    "Render settings and saved credentials restored. Enter the actual dashboard URL if blank and re-confirm remote tablet approval if enabled. Keep the existing SESSION_SECRET.";
+  $("import-note").hidden = false;
+  go(0);
+  status("Configuration imported. No live service was changed.");
+}
+function readLocalFile(fileInput, apply) {
+  const file = fileInput.files && fileInput.files[0];
+  if (!file) return;
+  fileInput.value = "";
+  error(""); status("");
+  if (file.size > m.MAX_BACKUP_LENGTH) { error("Selected file is too large."); return; }
+  const reader = new FileReader();
+  reader.onerror = () => error("Could not read the selected local file.");
+  reader.onload = () => {
+    try { apply(String(reader.result)); } catch(e){ error(e.message || "Unable to import the selected file."); }
+  };
+  reader.readAsText(file);
+}
+action("import-paste",()=>applyImport($("import-json").value));
+$("setup-file").addEventListener("change",()=>readLocalFile($("setup-file"),applyImport));
+$("tablet-file").addEventListener("change",()=>readLocalFile($("tablet-file"),value=>{
+  if (!imported) throw new Error("Import the private Render JSON or complete setup first.");
+  const restored = m.restoreTabletPreferences(value,state(),secrets);
+  setState(restored);
+  tabletPreferencesKnown=true; dirty=true;
+  clearPreviews(); refreshSections();
+  $("restore-tablet-hint").textContent = "Display and closing preferences restored from the matching tablet HTML.";
+  status("Tablet preferences restored. Credentials were not changed.");
+}));
+$("rotate-tablet-id").addEventListener("change",updateCredentialStatus);
+action("rotate-tablet",()=>{
+  const id = $("rotate-tablet-id").value;
+  if (!secrets.peekSpace(id)) throw new Error("Choose a space with an existing token.");
+  if (!window.confirm("Rotate the token only for space "+id+"? Its old tablet code will stop authenticating after the new Render settings are applied. Replace that tablet's code (or shared customization) when deploying.")) return;
+  secrets.rotateSpace(id); rotatedSpaces.add(id); dirty=true;
+  clearPreviews(); refreshCredentialControls();
+  status("Selected tablet token rotated locally. Prepare replacement tablet code.");
+});
+action("rotate-incident",()=>{
+  if (!secrets.hasIncident()) throw new Error("Prepare the incident mailer first.");
+  if (!window.confirm("Rotate the incident shared secret? Update Apps Script and Render together; otherwise incident emails will fail.")) return;
+  secrets.rotateIncident(); incidentRotated=true; dirty=true;
+  clearPreviews(); refreshCredentialControls();
+  status("Incident secret rotated locally. Generate updated script properties.");
+});
 function validatePanel(index) {
   // Only validate controls in this visible step, including selected sections.
   for (const input of panels[index].querySelectorAll("input,textarea,select")) {
@@ -136,6 +249,18 @@ function showReview(prepared) {
     ["Configured tablets",String(c.tabletTokens.size)], ["Incident recipients",String(c.incident ? c.incident.recipients.length : 0)],
     ["Card display",c.privacy.cardMode]
   ];
+  const newDeployment = !imported || $("not-deployed").checked;
+  $("new-deploy").hidden = !newDeployment;
+  $("existing-deploy").hidden = newDeployment;
+  $("download-env").hidden = imported;
+  $("env-hint").textContent = imported ?
+    "The imported JSON does not contain a SESSION_SECRET. Keep the existing secret for a running service; a new Blueprint generates its own." :
+    "For an ordinary new Render Web Service instead of a Blueprint, use the private .env export and the build/start settings in the deployment guide. Keep this file out of Git.";
+  const changes = [];
+  if (rotatedSpaces.size) changes.push("Update tablet code for rotated space IDs: "+[...rotatedSpaces].join(", ")+".");
+  if (incidentRotated) changes.push("Update the Apps Script shared secret using the new script properties.");
+  $("rotation-review").textContent = changes.join(" ");
+  $("rotation-review").hidden = !changes.length;
   $("review").replaceChildren();
   pairs.forEach(pair => {
     const dt = document.createElement("dt"); dt.textContent = pair[0];
@@ -175,12 +300,13 @@ nav.forEach(n=>n.addEventListener("click",()=>{
 }));
 form.addEventListener("submit",e=>e.preventDefault());
 form.addEventListener("input",e=>{
-  if (e.target.id==="copy-text" || e.target.id==="tablet-target") return;
+  if (!fields.includes(e.target) && !/^schedule-(end|notice)-[0-6]$/.test(e.target.id)) return;
+  dirty=true;
   error(""); status(""); hideCopy();
   // Invalidate downstream review and generated previews when edits are made.
   furthest = current;
   nav.forEach((n,i)=>{n.disabled=i>furthest;});
-  $("tablet-output").hidden = true; $("properties").hidden = true;
+  clearPreviews();
   if (current===3) refreshSections();
 });
 action("copy-callback",()=>copy(m.secureOrigin(state().dashboardUrl)+"/auth/google/callback"));
@@ -190,7 +316,11 @@ function currentTablet() {
   return m.tabletSettings(s,secrets,Boolean(s.chimes || s.messages));
 }
 action("preview-tablet",()=>{
+  if (!tabletPreferencesKnown && !window.confirm("The previous tablet preferences were not restored. Use the current displayed preferences for replacement code?")) return;
   const tablet = currentTablet();
+  tabletPreferencesKnown=true;
+  refreshCredentialControls();
+  $("unknown-tablet").hidden=true;
   const select = $("tablet-target"); select.replaceChildren();
   const ids = Object.keys(tablet.tabletTokens);
   ids.forEach(id=>{
@@ -211,12 +341,13 @@ action("download-mailer",()=>download("Code.gs",sources.mailer));
 action("download-manifest",()=>download("appsscript.json",sources.manifest,"application/json"));
 action("prepare-properties",()=>{
   const props = m.mailProperties(state(),secrets);
+  refreshCredentialControls();
   $("property-rows").replaceChildren();
   Object.entries(props).forEach(([key,val])=>{
     const area = document.createElement("div"); area.style.marginBottom="13px";
     const title=document.createElement("strong"); title.textContent=key;
     const row=document.createElement("div"); row.className="output-line";
-    const value=document.createElement("code"); value.textContent=key==="POD_INCIDENT_SHARED_SECRET" ? "64-character secret (hidden)" : val;
+    const value=document.createElement("code"); value.textContent=key==="POD_INCIDENT_SHARED_SECRET" ? "Shared secret (hidden)" : val;
     const button=document.createElement("button"); button.type="button"; button.textContent="Copy";
     button.setAttribute("aria-label","Copy "+key); button.addEventListener("click",()=>copy(m.mailProperties(state(),secrets)[key]));
     row.append(value,button); area.append(title,row); $("property-rows").appendChild(area);
@@ -226,6 +357,12 @@ action("prepare-properties",()=>{
 });
 action("copy-bundle",()=>copy(result().bundle));
 action("download-bundle",()=>download("libcal-setup-config.json",result().bundle,"application/json;charset=utf-8"));
-action("download-env",()=>download("libcal-spaces-setup.env",result().envFile));
-action("restart",()=>{if(window.confirm("Start over? Unsaved configuration and generated credentials will be lost.")) location.reload();});
+action("download-env",()=>{
+  const env = result().envFile;
+  if (!env || imported) throw new Error("Keep the existing SESSION_SECRET; use the private Render JSON instead.");
+  download("libcal-spaces-setup.env",env);
+});
+action("download-complete",()=>download("libcal-spaces-complete-setup.json",
+  m.makeBackup(state(),secrets,cfg.loadConfig,{tabletPreferencesKnown}),"application/json;charset=utf-8"));
+action("restart",()=>{if(window.confirm("Start over? Unsaved entries and credentials in this tab will be lost. Your live service and saved backups are unaffected.")) location.reload();});
 refreshSections();

@@ -67,7 +67,22 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:650}details[open] summa
 <div class="content">
 <section data-panel="0" aria-labelledby="title-0">
 <h1 tabindex="-1" id="title-0">Set up your library</h1>
-<p class="sub">Enter the settings for one LibCal location and category. Use a test space and synthetic bookings for the first installation.</p>
+<p class="sub">Start a new installation or reopen a saved setup to change its settings and keep its credentials.</p>
+<div class="output" id="import-box">
+<h3>Already have a configuration?</h3>
+<p>Open a complete setup backup or the private Render JSON saved by beta.2. Files are read locally; importing does not change your live service.</p>
+<label for="setup-file">Open private setup JSON</label><input id="setup-file" type="file" accept=".json,application/json">
+<details><summary>Or paste SETUP_CONFIG_JSON</summary>
+<label for="import-json">Paste private JSON value (no environment key or quotes)</label>
+<textarea id="import-json" rows="3" spellcheck="false" autocomplete="off"></textarea>
+<div class="actions"><button type="button" id="import-paste">Import configuration</button></div></details>
+<div id="import-note" class="note" role="status" hidden></div>
+<div id="restore-tablet-box" hidden>
+<label class="check"><input type="checkbox" id="not-deployed"><span>This setup has not been deployed yet<small>Show the new Blueprint instructions when you reach the final screen. This does not change saved credentials.</small></span></label>
+<p id="restore-tablet-hint">The deployment JSON does not contain the older tablet display preferences. If you saved a wizard-generated tablet HTML file, restore its settings here. Its tokens must match the imported configuration.</p>
+<label for="tablet-file">Restore tablet preferences from HTML (optional)</label><input id="tablet-file" type="file" accept=".html,.htm,text/html">
+</div>
+</div>
 <div class="grid">
 <div><label for="libraryName">Library name</label><input id="libraryName" required maxlength="120" placeholder="Example Public Library"></div>
 <div><label for="timeZone">Library time zone (IANA)</label><input id="timeZone" required list="zones" placeholder="America/New_York"><datalist id="zones"></datalist><small>Use the institution's time zone, not necessarily your computer's.</small></div>
@@ -81,11 +96,11 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:650}details[open] summa
 <div class="full"><label for="dashboardUrl">Expected dashboard URL</label><input id="dashboardUrl" required type="url" placeholder="https://your-library-spaces.onrender.com"><small>Choose a planned Render service hostname. Verify the actual URL after deployment; if Render assigns a different name, update the OAuth callback and tablet code.</small>
 <label class="check"><input type="checkbox" id="customOrigin"><span>This is a custom HTTPS domain already planned for the service<small>Otherwise Render provides the application's actual public origin automatically.</small></span></label></div>
 </div>
-<div class="note">Your entries and generated secrets stay in this browser tab. Keep it open until you have saved your private configuration and completed any external setup. Closing or reloading resets it.</div>
+<div class="note">Your entries and generated secrets stay in this browser tab. Save a complete private setup backup on the final screen before closing or reloading. A saved backup restores your preferences and credentials; the live application runs independently.</div>
 </section>
 <section data-panel="1" aria-labelledby="title-1" hidden>
 <h1 tabindex="-1" id="title-1">Staff sign-in</h1>
-<p class="sub">Create a Google OAuth Web application client in your institution's Google Cloud project.</p>
+<p class="sub">For a new installation, create a Google OAuth Web application client. When editing an existing setup, retain the existing client unless you intentionally update it.</p>
 <div class="note"><strong>Authorized redirect URI</strong><div class="output-line"><code id="callback"></code><button type="button" id="copy-callback">Copy</button></div>Confirm this URL after Render assigns its hostname.</div>
 <p><a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener noreferrer">Open Google Auth Platform</a> · <a href="https://developers.google.com/identity/protocols/oauth2/web-server" target="_blank" rel="noopener noreferrer">OAuth documentation</a></p>
 <div class="grid">
@@ -116,11 +131,12 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:650}details[open] summa
 <div><label for="cardDisplay">Library card number display</label><select id="cardDisplay"><option value="hidden">Hidden</option><option value="masked">Last four digits</option><option value="full">Full number (if authorized)</option></select></div>
 <div class="full"><label for="cardField">Known LibCal card field (optional)</label><input id="cardField" placeholder="e.g. q12345" pattern="[A-Za-z0-9_]+"><small>Only configure a field you have verified in your LibCal response.</small></div></div>
 </fieldset>
-<p class="hint">Patron names in logs remain disabled. The app is an independent integration; review privacy and retention requirements before using real patron information.</p>
+<label class="check"><input id="logNames" type="checkbox"><span>Include patron names in reservation audit logs<small>Off by default; enable only if approved. Log retention is managed by your hosting provider.</small></span></label>
+<p class="hint">The app is an independent integration; review privacy and retention requirements before using real patron information.</p>
 </section>
 <section data-panel="3" aria-labelledby="title-3" hidden>
 <h1 tabindex="-1" id="title-3">Prepare integrations</h1>
-<p class="sub">Complete only the sections you selected. Secrets are generated once in this tab, so the tablet, mailer and Render values match.</p>
+<p class="sub">Complete the selected sections. Imported credentials stay unchanged unless you deliberately rotate one.</p>
 <div id="no-integrations" class="note" hidden>You're deploying the core dashboard. No additional integration setup is needed.</div>
 <div id="tablet-section" hidden>
 <h2>LibCal tablets</h2>
@@ -128,11 +144,18 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:650}details[open] summa
 <div class="note warn">Tablet code is visible to browsers loading the customized page. Tokens restrict the remote API but are not device authentication. Enable remote features only on controlled, institutionally approved displays. Never send personal or disciplinary information to tablets.</div>
 <label class="check"><input id="controlledTablets" type="checkbox"><span>I have an approved controlled tablet environment.</span></label>
 <div class="grid">
-<div class="full"><label for="spaceIds">Tablet space/item IDs</label><input id="spaceIds" placeholder="12345, 12346, 12347"><small>Use individual LibCal item IDs, not category or location IDs. One unique polling token is generated per ID.</small></div>
+<div class="full"><label for="spaceIds">Tablet space/item IDs</label><input id="spaceIds" placeholder="12345, 12346, 12347"><small>Use individual LibCal item IDs, not category or location IDs. Existing tokens are preserved. New IDs get independent credentials when first prepared.</small></div>
 <div class="full"><label for="tabletOrigin">Tablet HTTPS origin (optional)</label><input id="tabletOrigin" type="url" placeholder="Defaults to your LibCal base URL"></div>
-<div class="full" id="presets-section" hidden><label for="presets">Staff message presets (one Label | Message per line)</label><textarea id="presets" rows="4"></textarea><small>Only generic messages; no names or patron details.</small></div>
+<div class="full" id="presets-section" hidden><label for="presets">Staff message presets (one Label | Message per line)</label><textarea id="presets" rows="4"></textarea><small>Only generic messages; no names or patron details. Leave blank for no presets.</small></div>
 </div>
+<details id="tablet-credential-controls"><summary>Manage tablet credentials</summary>
+<p class="hint">Rotating one token affects only that space. Replace its generated tablet code (or shared code) when applying the updated Render configuration.</p>
+<div class="grid"><div><label for="rotate-tablet-id">Space/item ID</label><select id="rotate-tablet-id"></select></div>
+<div><label>Credential action</label><button type="button" id="rotate-tablet" disabled>Rotate selected token</button></div></div>
+<p class="hint" id="tablet-credential-status"></p>
+</details>
 </div>
+<div class="note warn" id="unknown-tablet" hidden>Older server JSON did not store tablet display preferences. Existing displays are unchanged. Restore the previously generated HTML on the Library step, or review these settings before preparing replacement code.</div>
 <details open><summary>Tablet display and reservation warnings</summary>
 <div class="grid">
 <div><label for="displayTitle">Display title</label><input id="displayTitle" value="Space Display" maxlength="80"></div>
@@ -160,7 +183,7 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:650}details[open] summa
 </div>
 <div id="incident-section" hidden>
 <h2>Incident mailer</h2>
-<p>Prepare a new, institutionally controlled Apps Script project before deploying Render. Email-only reports are sent to the named recipients.</p>
+<p>For a new installation, prepare an institutionally controlled Apps Script project. For an imported installation, keep the existing web app and matching secret unless intentionally changing its settings.</p>
 <div class="grid"><div class="full"><label for="recipients">Approved incident email recipients</label><input id="recipients" placeholder="supervisor@yourlibrary.org, manager@yourlibrary.org"><small>Use authorized test recipients and synthetic reports first.</small></div>
 <div><label for="incidentTypes">Incident categories (one per line)</label><textarea id="incidentTypes" rows="6"></textarea></div>
 <div><label for="actionTypes">Actions taken (one per line)</label><textarea id="actionTypes" rows="6"></textarea></div>
@@ -177,6 +200,11 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:650}details[open] summa
 </ol>
 <div class="actions"><button type="button" id="copy-mailer">Copy Code.gs</button><button type="button" id="download-mailer">Download Code.gs</button><button type="button" id="download-manifest">Download manifest</button><button type="button" id="prepare-properties">Generate script properties</button></div>
 <div id="properties" class="output" hidden><p>Copy these exact properties into Apps Script. The secret is masked until explicitly copied or revealed.</p><div id="property-rows"></div></div>
+<details id="mailer-credential-controls"><summary>Manage incident mailer credential</summary>
+<p class="hint">Only rotate if intentionally replacing the secret. Update POD_INCIDENT_SHARED_SECRET in Apps Script at the same time as Render; otherwise email reports will fail.</p>
+<button type="button" id="rotate-incident">Rotate incident secret</button>
+<p class="hint" id="incident-credential-status"></p>
+</details>
 <label for="scriptUrl">Deployed Apps Script web app URL</label><input id="scriptUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec">
 </div>
 </section>
@@ -184,16 +212,23 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:650}details[open] summa
 <h1 tabindex="-1" id="title-4">Deploy your configured dashboard</h1>
 <p class="sub">Your configuration passed the same checks used by the application. This does not yet test your live API credentials or mailer.</p>
 <div class="output"><h3>Configuration summary</h3><dl class="review-list" id="review"></dl></div>
-<h2>Initial Render Blueprint deployment</h2>
+<div id="new-deploy"><h2>Initial Render Blueprint deployment</h2>
 <ol class="steps">
 <li>Open an authorized copy of the repository in Render and create a Blueprint using its <code>render.yaml</code> file. Choose the intended service name.</li>
 <li>Confirm the service is on the <strong>Free</strong> plan. In the initial config prompts, paste the value generated below into <code>SETUP_CONFIG_JSON</code>. Render generates a separate session secret.</li>
 <li>Approve the Blueprint. Verify the actual service URL and register its exact Google OAuth callback. If the URL differs from the planned one, go back and regenerate the tablet code with the actual address without reloading the wizard.</li>
 <li>Sign in and refresh the dashboard; confirm Diagnostics, send a synthetic incident or tablet message only if enabled, and test reservation actions with test bookings.</li>
-</ol>
+</ol></div>
+<div id="existing-deploy" hidden><h2>Update your existing installation</h2>
+<ol class="steps"><li>Back up the current Render configuration privately.</li><li>Replace only <code>SETUP_CONFIG_JSON</code> in your existing service's Environment settings. Keep <code>SESSION_SECRET</code> unchanged.</li><li>Coordinate any changed tablet code, mailer properties, recipients or OAuth callback with the corresponding external service. If none changed, keep the existing integration.</li><li>Save and deploy, then validate the changed features with test data.</li></ol></div>
+<div id="rotation-review" class="note warn" hidden></div>
 <div class="output"><h3>Private Render configuration</h3><p>Contains credentials and integration settings. Do not paste into GitHub or share it publicly.</p>
-<div class="actions"><button class="primary" id="copy-bundle" type="button">Copy SETUP_CONFIG_JSON</button><button type="button" id="download-bundle">Save private JSON</button><button type="button" id="download-env">Download private .env</button></div>
-<p class="hint">For an ordinary new Render Web Service instead of a Blueprint, use the private .env export and the build/start settings in the deployment guide. Keep this file out of Git.</p></div>
+<div class="actions"><button class="primary" id="copy-bundle" type="button">Copy SETUP_CONFIG_JSON</button><button type="button" id="download-bundle">Save Render JSON</button><button type="button" id="download-env">Download private .env</button></div>
+<p class="hint" id="env-hint">For an ordinary new Render Web Service instead of a Blueprint, use the private .env export and the build/start settings in the deployment guide. Keep this file out of Git.</p></div>
+<div class="output"><h3>Save complete setup</h3>
+<p>Includes the deployment settings, display preferences, weekly schedules and saved integration credentials, including those for temporarily disabled features. Reopen this private file in the wizard any time. It is not encrypted and is NOT the value to paste into Render.</p>
+<div class="actions"><button type="button" class="primary" id="download-complete">Save complete setup</button></div>
+<p class="hint">Keep your Render SESSION_SECRET separately. Store this backup securely and never commit it to Git.</p></div>
 <div class="note">Free services may spin down and share the workspace's monthly usage allowance. Queues and chime counts reset on restart. Keep additional test tablets connected only while testing.</div>
 <p class="hint">Already running an installation? Existing individual environment variables override this bundle. Do not replace the live service's session secret, tablet tokens or mailer secret unintentionally; follow the upgrade guide.</p>
 </section>
