@@ -32,3 +32,13 @@ retention and confidentiality rules, email access, and applicable local law.
 Determine whether you may use Render and Google to process reservation information.
 Only enable the features necessary for approved operations. Remove staff access
 promptly when employment or duties change. Limit access to host logs and mailboxes.
+
+The offline setup wizard does not send entries to a setup service, store them in
+browser web storage, or automatically publish to Render, LibCal or Google. User
+copy/download actions create sensitive artifacts; store them in approved private
+locations, never in the repository. The wizard is for installation configuration,
+not for patron records.
+
+Complete editor backups preserve prior or inactive integration credentials as well
+as display settings. These private, unencrypted files should be accessible only
+to installation administrators and must not be committed to Git.

@@ -4,6 +4,21 @@ Set variables in Render Environment. In local development use a private .env
 copied from .env.example. Configuration is validated at startup; invalid
 required settings halt startup rather than exposing an unauthenticated app.
 
+## Single deployment configuration (beta.2)
+
+For a **new** service, the offline wizard (open `setup/index.html` on your
+computer) prepares a private single-line JSON value for `SETUP_CONFIG_JSON`.
+It uses the format `{"version":1,"settings":{"LIBRARY_NAME":"Example Library",...}}`
+(illustrative only, not a complete JSON configuration). Values in settings are
+strings using the names below; JSON-valued settings are serialized strings.
+Only explicitly allowed app settings can be bundled. Host variables and
+`SESSION_SECRET` cannot be bundled. Render separately generates the session secret.
+
+Existing individual environment variables, even empty ones, take precedence over
+the corresponding bundled settings. An existing install can continue using
+individual variables without a bundle. Never leave example values in .env when
+using a bundle, and never log, share, or commit the full value.
+
 ## Core values
 
 | Key | Meaning |
