@@ -18,6 +18,12 @@ checks with only bundled app settings. The final beta.2 run passed 30 tests.
 Dependency versions are unchanged; an offline (cached) npm audit reported zero
 known vulnerabilities. Perform a fresh online audit before release.
 
+Beta.3 adds complete backup round trips, beta.2 JSON/HTML restoration, preservation
+of inactive credentials, selective rotation, corrupt import rejection, empty
+presets and simulated browser import/download tests. The beta.3 suite passed
+40 automated tests. The server, Blueprint and
+underlying integration templates are unchanged.
+
 The DOM tests use jsdom; they do not validate actual browser rendering, dialogs,
 Safari audio or LibCal's live DOM. Local Chromium could not launch in the test
 environment. The automated OAuth test uses synthetic signed cookies; it is not a

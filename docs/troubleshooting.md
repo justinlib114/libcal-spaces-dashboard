@@ -56,3 +56,15 @@ disallowed by policy, disable incident reporting.
 **New settings applied but behavior unchanged:** Save changes and redeploy in
 Render; use matching extension/mailer versions. Clear any local tablet browser
 cache only when needed and re-unlock audio. Service restarts clear transient queues.
+
+**Reopening a setup:** Open setup/index.html and select the complete private
+backup or paste the deployment JSON. The older deployment JSON does not save
+tablet display settings or the automatically assigned Render hostname. Restore
+these from matching generated tablet HTML if available, otherwise enter the
+hostname and review tablet preferences. The complete setup backup is not a
+valid SETUP_CONFIG_JSON value. Keep the existing SESSION_SECRET.
+
+**Tablet or mailer stops responding after configuration change:** Ensure that
+both ends use matching credentials. Re-import the latest saved complete backup
+or deployed JSON rather than starting over, and rotate only when intentionally
+coordinating the external code/properties with the Render deployment.
