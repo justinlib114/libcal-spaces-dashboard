@@ -4,7 +4,7 @@ An independent staff-facing dashboard for libraries using Springshare LibCal Spa
 Originally developed at Greenburgh Public Library. This is an unofficial integration,
 not an official Springshare product.
 
-**Version 0.1.0-beta.2 — development preview.** This package is not yet a verified
+**Version 0.1.0-beta.3 — development preview.** This package is not yet a verified
 production release. Validate using a separate test LibCal category and test staff
 accounts before allowing real patron records or write actions.
 
@@ -45,13 +45,29 @@ file; GitHub's file viewer displays source, so download and open it instead.
 The wizard runs locally without a database or external setup service. It does
 not create Google or LibCal resources for you; these require institutional account
 access. Optional features can be configured before the initial deploy. Keep the
-wizard open until you have saved your private configuration and completed all
-setup. Never commit the generated JSON, .env, or personalized tablet code.
+wizard open until you save a **complete setup backup** on the final screen.
+This private, unencrypted file can be reopened later and includes display
+preferences and saved integration credentials. Never commit setup backups,
+the generated Render JSON, .env, or personalized tablet code.
 
 See the [guided installation guide](docs/guided-installation.md),
 [Render deployment guide](docs/render-deployment.md), [settings reference](docs/configuration.md)
 and [pilot checklist](docs/pilot-checklist.md). For existing services, individual
 environment variables are still supported and override bundled settings.
+
+## Edit an existing setup
+
+Open the wizard and import your previously saved private Render JSON
+(`SETUP_CONFIG_JSON`) or complete setup backup. The editor retains existing
+tablet tokens and incident secret. A beta.2 Render JSON does not contain the
+display preferences or the automatically assigned Render hostname; enter the
+actual URL and, if available, restore settings from the previously generated
+tablet HTML file. Save a complete backup going forward.
+
+After editing, copy the updated `SETUP_CONFIG_JSON` to the existing service and
+retain its separate `SESSION_SECRET`. Rotate a specific tablet token or incident
+secret only deliberately, and coordinate the matching external configuration.
+The complete setup file is a private editor backup, not a Render value.
 
 ## Optional integrations
 

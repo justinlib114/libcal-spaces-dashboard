@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.0-beta.3 — reusable configuration editor
+
+- Import beta.2 Render JSON from a file or pasted value, or reopen a complete editor backup.
+- Export a private complete setup with all display preferences, schedules and inactive
+  integration credentials, separate from the unchanged Render version 1 settings bundle.
+- Recover display settings from matching wizard-generated tablet HTML using JSON parsing only.
+- Retain existing tablet and incident credentials; rotate one chosen credential with confirmation.
+- Existing services retain SESSION_SECRET; imported settings cannot export a new .env that replaces it.
+- Offline file handling, no network or browser web storage, same server/runtime integration behavior.
+- Added import, export, credential isolation, missing legacy preferences and browser-flow tests.
+
 ## 0.1.0-beta.2 — guided cloud installation
 
 - Standalone, offline five-step installation wizard; no setup server or database.
