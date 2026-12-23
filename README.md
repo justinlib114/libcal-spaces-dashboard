@@ -10,6 +10,44 @@ This is an unofficial integration, not an official Springshare product.
 
 This package is not yet a verified production release. Validate using a separate test LibCal category and test staff accounts before allowing real patron records or production write actions.
 
+## TL;DR
+
+A centralized staff dashboard that extends Springshare LibCal Spaces
+with additional reservation management, communication, and incident
+reporting tools.
+
+- **Manage reservations:** Monitor room availability, check patrons in
+  and out, and identify overstayed reservations.
+- **Communicate with patrons:** Send messages and audible reminders
+  directly to tablets installed inside study pods, study rooms, or
+  meeting rooms.
+- **Automate reminders:** Notify patrons when their reservation is
+  approaching its ending time or the library is closing.
+- **Document incidents:** Create reservation-linked or general incident
+  reports and deliver them to designated staff by email.
+- **Secure staff access:** Authenticate using your institution's
+  Google Workspace accounts.
+- **Customize your installation:** Choose which features to enable
+  through a guided, offline installation wizard.
+- **Deploy independently:** Host your own installation on Render,
+  with a Free hosting option available.
+
+Tablets and incident reporting are entirely optional.
+
+**Built for libraries, by a library.**
+
+### Ready to get started?
+
+1. [Download the repository](https://github.com/justinlib114/libcal-spaces-dashboard/archive/refs/heads/main.zip).
+2. Extract the files and open `setup/index.html`.
+3. Configure your library and select your features.
+4. Deploy using the button below.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/justinlib114/libcal-spaces-dashboard)
+
+For detailed instructions, see the
+[guided installation guide](docs/guided-installation.md).
+
 ## Project Overview
 
 The LibCal Spaces Dashboard was originally developed to help library staff manage study pod reservations more efficiently and improve communication with patrons using enclosed reservable spaces.
