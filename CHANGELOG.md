@@ -6,8 +6,7 @@
   with contractor-assisted library deployments expressly permitted.
 - Separate written permission for commercial product integration
   of newly licensed material where copyright permission is required.
-- Preserve the original MIT license and existing MIT permissions, including
-  for unchanged material in later versions.
+- Preserve previously granted permissions and applicable license notices.
 - Update documentation, contribution policy, and package metadata.
 - No application, installation wizard, dependency, configuration, or
   integration behavior changes. Prior functional test results were for beta.3.

@@ -900,18 +900,8 @@ licensing sense.
   separate written permission when the copyright holder's authorization
   is required. See [commercial licensing](COMMERCIAL_LICENSING.md).
 
-### Earlier MIT-licensed material
-
-The project previously made version 0.1.0-beta.3 available under the MIT
-License. The original [MIT license text](licenses/MIT-beta.3.txt) is preserved.
-The [repository snapshot before the licensing transition](https://github.com/justinlib114/libcal-spaces-dashboard/commit/aaf8e3f19504ddfad3034addb882de0d29ce78a4)
-identifies the previously available code. This transition does not revoke
-or restrict valid MIT permissions, including commercial use of prior
-MIT-licensed material that remains unchanged. The beta.4
-transition itself does not introduce new application functionality or
-create exclusive rights in previously licensed code.
-
-Preserve applicable third-party license and attribution notices.
+The current license does not revoke separately granted rights. Preserve
+applicable license and attribution notices.
 
 This application is provided as-is, without warranty. Institutions are
 responsible for reviewing its suitability, security, privacy, and compliance

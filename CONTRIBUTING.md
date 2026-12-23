@@ -45,9 +45,8 @@ must be approved by the authorized copyright holder. Opening a pull request
 alone is not treated as consent to commercial relicensing or an assignment
 of copyright under this policy.
 
-Existing MIT-licensed contributions and third-party materials retain
-their applicable license rights. Do not submit code that you lack
-permission to share.
+Existing contributions and third-party materials retain their applicable
+license rights. Do not submit code that you lack permission to share.
 
 For security vulnerabilities, follow [SECURITY.md](SECURITY.md) rather than opening
 a public issue.
