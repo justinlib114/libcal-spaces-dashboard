@@ -4,116 +4,410 @@ An independent staff-facing dashboard for libraries using Springshare LibCal Spa
 Originally developed at Greenburgh Public Library. This is an unofficial integration,
 not an official Springshare product.
 
-**Version 0.1.0-beta.3 — development preview.** This package is not yet a verified
-production release. Validate using a separate test LibCal category and test staff
-accounts before allowing real patron records or write actions.
+**Version 0.1.0-beta.3 — development preview.**
+
+This package is not yet a verified production release. Validate using a separate
+test LibCal category and test staff accounts before allowing real patron records
+or write actions.
 
 ## Features
 
 - Live availability, current, upcoming and last reservations for a configured space category.
 - Manual and automatic refresh with LibCal booking-update reconciliation.
 - Staff-only Google Workspace login (verified domain and explicit email allowlist).
-- Check-in/out, checkout-overdue indicators, configurable space and library names.
-- Optional tablet extension: end-of-reservation alerts, manual chimes, message receipt and acknowledgment.
-- Optional email-only incident reporting through a separate authenticated Apps Script web app.
-- Per-installation time zone, privacy settings and feature flags.
-- Authenticated installation diagnostics; no central patron database or telemetry.
+- Staff check-in and check-out.
+- Reservation overtime and checkout-overdue indicators.
+- Configurable library names and space labels.
+- Optional customizable tablet displays and automatic reservation reminders.
+- Optional remote overtime chimes and tablet messaging with acknowledgment.
+- Optional email-only incident reporting through an authenticated Google Apps Script web app.
+- Configurable time zones, privacy settings and feature flags.
+- Authenticated installation diagnostics.
+- Guided offline installation and configuration wizard.
+- Configuration import, export, backup and restoration.
+- No central patron database or telemetry.
 
 Individual libraries operate independent deployments. The application discovers the
 spaces in one configured location/category; there is no fixed number of spaces.
 
+## Deployment options
+
+| Deployment method | Status |
+| --- | --- |
+| Render — Free Web Service | Available (beta) |
+| Render — Paid Web Service | Available (beta) |
+| On-premises / self-hosted | Planned |
+
 ## Quick start: guided installation (Render)
 
-**New installation:** download or clone this repository, then double-click
-`setup/index.html` in the extracted folder to open it in a modern browser.
-The [offline installation wizard](setup/index.html) is a standalone local HTML
-file; GitHub's file viewer displays source, so download and open it instead.
+The recommended installation method uses the offline installation wizard and
+the included Render Blueprint.
 
-1. Enter your library's LibCal settings and planned Render dashboard URL.
-2. Configure Google Workspace sign-in and select the desired features.
-3. If selected, generate and install the tablet customization and configure the
-   new Apps Script mailer; paste its deployed `/exec` URL into the wizard.
-4. Create a Render Blueprint from this repository, confirm the **Free** plan,
-   and paste the wizard's single private `SETUP_CONFIG_JSON` value when prompted.
-   Render generates `SESSION_SECRET` independently.
-5. Verify the actual Render URL, register the matching Google OAuth callback,
-   and sign in. If the URL changed, regenerate the tablet code using the same
-   open wizard without rotating its credentials.
-6. Refresh and validate with synthetic reservations, unauthorized-account checks,
-   and synthetic integration tests before connecting real patron data.
+### Step 1 — Download the installation wizard
 
-The wizard runs locally without a database or external setup service. It does
-not create Google or LibCal resources for you; these require institutional account
-access. Optional features can be configured before the initial deploy. Keep the
-wizard open until you save a **complete setup backup** on the final screen.
-This private, unencrypted file can be reopened later and includes display
-preferences and saved integration credentials. Never commit setup backups,
-the generated Render JSON, .env, or personalized tablet code.
+Download or clone this repository, extract the files, and double-click
+`setup/index.html` to open the installer in a modern browser.
 
-See the [guided installation guide](docs/guided-installation.md),
-[Render deployment guide](docs/render-deployment.md), [settings reference](docs/configuration.md)
-and [pilot checklist](docs/pilot-checklist.md). For existing services, individual
-environment variables are still supported and override bundled settings.
+- [View the installation wizard](setup/index.html)
+- [Download repository ZIP](https://github.com/justinlib114/libcal-spaces-dashboard/archive/refs/heads/main.zip)
+- [View releases](https://github.com/justinlib114/libcal-spaces-dashboard/releases)
+
+The installation wizard is a standalone local HTML file. GitHub's file viewer
+displays its source code, so download and open the file locally instead.
+
+### Step 2 — Configure your library
+
+Follow the five-step installation wizard:
+
+1. **Library:** Enter your library name, time zone, LibCal API credentials,
+   location ID, category ID and planned Render dashboard URL.
+2. **Staff sign-in:** Configure Google Workspace authentication and authorized
+   staff accounts.
+3. **Features:** Select the dashboard features and optional integrations
+   you want to enable.
+4. **Integrations:** Generate tablet customization code and configure the
+   Google Apps Script incident mailer, if selected.
+5. **Deploy:** Review your configuration, copy the private
+   `SETUP_CONFIG_JSON` value and save a complete setup backup.
+
+Optional integrations can be configured before the initial deployment.
+You may also deploy the core dashboard without any optional integrations
+and enable them later.
+
+### Step 3 — Deploy to Render
+
+Complete the installation wizard before clicking the deployment button.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/justinlib114/libcal-spaces-dashboard)
+
+The included `render.yaml` Blueprint configures a single Node.js web service
+using Render's Free plan.
+
+1. Sign in to your Render account.
+2. Review the proposed Blueprint configuration.
+3. Confirm that the instance type is **Free**.
+4. Paste the wizard-generated `SETUP_CONFIG_JSON` value when prompted.
+5. Approve the deployment.
+
+Render automatically generates a separate `SESSION_SECRET`.
+
+There is no need to manually enter each individual application environment
+variable when using the guided installation method.
+
+While this repository is private, deployment requires authorized repository
+access and the appropriate Render GitHub integration permissions.
+
+Review Render's current pricing, usage limits and free instance restrictions
+before approving deployment.
+
+Free instances may experience idle shutdowns and cold starts. Continuous
+tablet polling may consume the workspace's available free instance hours.
+
+### Step 4 — Verify your deployment
+
+After Render finishes deploying:
+
+1. Confirm the actual Render service URL.
+2. Register the matching Google OAuth redirect URI:
+
+   `https://your-service.onrender.com/auth/google/callback`
+
+3. Open the dashboard and sign in using an authorized staff account.
+4. Refresh the dashboard and review Diagnostics.
+5. Verify space availability, reservation information and selected integrations.
+
+If Render assigns a different hostname than the one entered in the wizard,
+update the Google OAuth redirect URI and regenerate the tablet customization
+using the same wizard configuration without rotating its credentials.
+
+Use synthetic reservations and test incident reports before connecting real
+patron records or enabling production write actions.
+
+Follow the [pilot acceptance checklist](docs/pilot-checklist.md) before
+using the application in a production library environment.
+
+## Installation wizard
+
+The installation wizard runs entirely locally in your browser without a database
+or external setup service.
+
+It does not create Google, LibCal or Apps Script resources for you.
+These require institutional account access and authorization.
+
+### Configuration management
+
+The wizard supports:
+
+- Creating a new library installation.
+- Importing an existing `SETUP_CONFIG_JSON`.
+- Saving and restoring a complete installation backup.
+- Restoring tablet display preferences from previously generated tablet HTML.
+- Modifying features without regenerating existing credentials.
+- Preserving tablet tokens and incident mailer secrets.
+- Intentionally rotating individual integration credentials.
+- Exporting a private Render configuration.
+- Exporting a private `.env` file for a new manually configured service.
+
+Keep the wizard open until you save a **complete setup backup** on the final
+screen.
+
+Closing or refreshing the installation wizard clears its current unsaved
+configuration. It does not stop or otherwise affect an existing deployed
+dashboard.
+
+Complete setup backups contain sensitive credentials and are not encrypted.
+Store them securely and never commit them to GitHub.
 
 ## Edit an existing setup
 
-Open the wizard and import your previously saved private Render JSON
-(`SETUP_CONFIG_JSON`) or complete setup backup. The editor retains existing
-tablet tokens and incident secret. A beta.2 Render JSON does not contain the
-display preferences or the automatically assigned Render hostname; enter the
-actual URL and, if available, restore settings from the previously generated
-tablet HTML file. Save a complete backup going forward.
+You do not need to create a new Render service to modify an existing installation.
 
-After editing, copy the updated `SETUP_CONFIG_JSON` to the existing service and
-retain its separate `SESSION_SECRET`. Rotate a specific tablet token or incident
-secret only deliberately, and coordinate the matching external configuration.
-The complete setup file is a private editor backup, not a Render value.
+1. Open `setup/index.html` locally.
+2. Import your previously saved complete setup backup or Render configuration
+   (`SETUP_CONFIG_JSON`).
+3. Review and modify the desired settings.
+4. Save an updated complete setup backup.
+5. Copy the updated `SETUP_CONFIG_JSON` value.
+6. Replace the existing value in your Render service's Environment settings.
+7. Save the changes and redeploy the existing service.
+
+The editor retains existing tablet tokens and the incident mailer secret.
+
+A beta.2 Render JSON does not contain tablet display preferences or the
+automatically assigned Render hostname. Enter the actual URL and, if available,
+restore preferences from previously generated tablet HTML.
+
+Retain the existing Render `SESSION_SECRET`. Rotate individual integration
+credentials only deliberately, and coordinate the matching external
+configuration.
+
+If you change only local tablet display preferences, you may regenerate and
+replace the tablet customization without redeploying the Render service.
+
+The complete setup backup is a private editor backup, not a Render environment
+variable.
+
+For existing services, individual environment variables remain supported and
+override the corresponding bundled configuration settings.
 
 ## Optional integrations
 
-- [LibCal tablet installation](integrations/libcal-tablet/README.md)
-- [Google Apps Script incident mailer](integrations/google-apps-script/README.md)
+### LibCal tablet customization
 
-Neither integration is needed for the core staff dashboard. Optional server routes
-and their controls are disabled until explicitly enabled. The wizard can configure
-both integrations, either one, or neither before the initial deployment.
+Enhance LibCal tablet displays with configurable reservation and closing
+reminders.
+
+Available features include:
+
+- Automatic end-of-reservation warnings.
+- Configurable warning intervals.
+- Staff-triggered overtime chimes.
+- Remote staff messages.
+- Message acknowledgment and expiration.
+- Custom display titles and branding.
+- Weekly closing reminders.
+- Optional hiding of native check-in and check-out controls.
+- Optional soft refresh behavior.
+
+Remote features require configured tablet tokens and approved, controlled
+tablet environments.
+
+See the [LibCal tablet installation guide](integrations/libcal-tablet/README.md).
+
+### Incident reporting
+
+Enable staff to document reservation-linked or general space incidents
+directly from the authenticated dashboard.
+
+Available features include:
+
+- Configurable incident categories.
+- Configurable actions taken.
+- Staff identity attribution.
+- Reservation-linked and general incident reports.
+- Optional patron information fields.
+- Configurable authorized email recipients.
+- Authenticated email delivery through Google Apps Script.
+
+Incident reports are transmitted by email through an independently configured,
+institution-controlled Apps Script web application.
+
+This application does not maintain a central incident reporting database.
+
+See the [Google Apps Script incident mailer guide](integrations/google-apps-script/README.md).
+
+Neither tablet customization nor incident reporting is required for the core
+staff dashboard. Optional server routes and their controls remain disabled
+until explicitly enabled.
+
+## Documentation
+
+| Guide | Description |
+| --- | --- |
+| [Guided Installation](docs/guided-installation.md) | Complete installation wizard instructions |
+| [Render Deployment](docs/render-deployment.md) | Cloud deployment and manual setup |
+| [Configuration Reference](docs/configuration.md) | Environment variables and application settings |
+| [Tablet Integration](integrations/libcal-tablet/README.md) | Tablet displays, chimes and messaging |
+| [Incident Reporting](integrations/google-apps-script/README.md) | Google Apps Script mailer setup |
+| [Pilot Checklist](docs/pilot-checklist.md) | Testing and production-readiness requirements |
+| [Troubleshooting](docs/troubleshooting.md) | Common installation and operational issues |
+| [Changelog](CHANGELOG.md) | Version history and release changes |
 
 ## Local development
 
 Requires Node.js 24.x and npm.
 
+Install dependencies:
+
 ```sh
 npm ci
+```
+
+Run automated tests:
+
+```sh
 npm test
 ```
 
-For a working staff login, supply the required environment variables (see `.env.example`).
-The app intentionally uses secure cookies and an HTTPS canonical origin, so use a trusted
-HTTPS reverse proxy for real OAuth testing. It listens on `PORT` (default 3000).
-A full supported on-premises delivery and reverse proxy configuration are planned later.
+Start the application:
 
-## Privacy and operation
+```sh
+npm start
+```
 
-Read [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md). This release does not
-imply legal compliance or replace institutional privacy, retention and security review.
-The current version uses single-process, ephemeral queues and counters. Restarts,
-redeploys and scaling invalidate those in-memory records. Do not enable autoscaling.
+Rebuild the standalone installation wizard after modifying its source:
+
+```sh
+npm run build:setup
+```
+
+For a working staff login, supply the required environment variables
+(see `.env.example`).
+
+The application intentionally uses secure cookies and an HTTPS canonical
+origin, so use a trusted HTTPS reverse proxy for real OAuth testing.
+
+It listens on `PORT` (default 3000).
+
+A fully supported on-premises deployment package and reverse proxy
+configuration are planned for a future release.
+
+## Privacy and security
+
+The dashboard is intended for authorized library staff.
+
+Authentication requires both a verified Google Workspace domain and an
+explicit staff email allowlist.
+
+Libraries are responsible for reviewing their institutional requirements
+concerning patron information, confidentiality, data retention, third-party
+services and cloud hosting.
+
+Never commit or publicly share:
+
+- LibCal API credentials.
+- Google OAuth client secrets.
+- Session secrets.
+- Incident mailer shared secrets.
+- Tablet authentication tokens.
+- Generated `SETUP_CONFIG_JSON` values.
+- Private `.env` files.
+- Complete installation backups.
+- Personalized tablet customization files.
+- Real patron information or sensitive logs.
+
+Read [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
+
+This release does not imply legal compliance or replace institutional privacy,
+retention and security review.
+
+## Operational considerations
+
+The current version uses a single Node.js process with ephemeral queues
+and counters.
+
+Restarts, redeployments and scaling invalidate these in-memory records.
+Do not enable autoscaling.
+
+The application does not provide persistent tablet-message history or a
+central incident reporting database.
+
+Free Render instances may experience cold starts, idle shutdowns and
+usage limitations. Evaluate these restrictions before relying on the
+application for daily operations.
 
 ## Upgrades
 
-Use a separate stable deployment branch and test upgrades in an isolated staging
-instance. Automatic service deploys are disabled in the Blueprint; review automatic Blueprint
-sync separately. Do not replace existing credentials just to migrate to the wizard. Review release
-notes, new configuration and updated tablet/mailer protocols before redeploying.
+Use a separate stable deployment branch and test upgrades in an isolated
+staging instance.
+
+Automatic service deployments are disabled in the included Blueprint.
+Review automatic Blueprint synchronization separately.
+
+Before upgrading:
+
+1. Save a complete installation backup.
+2. Review the release notes and changelog.
+3. Review any new configuration requirements.
+4. Test the new release in a staging environment.
+5. Coordinate any required tablet or incident mailer updates.
+6. Redeploy your existing Render service.
+
+Do not replace existing credentials simply to migrate to a newer version
+of the installation wizard.
+
+## Roadmap
+
+- [x] Configurable LibCal Spaces dashboard
+- [x] Google Workspace staff authentication
+- [x] Staff check-in and check-out
+- [x] Reservation overtime indicators
+- [x] Customizable tablet displays
+- [x] Remote overtime chimes
+- [x] Remote tablet messaging
+- [x] Email-based incident reporting
+- [x] Render Blueprint deployment
+- [x] Offline installation wizard
+- [x] Configuration import and export
+- [x] Complete installation backups
+- [x] Selective credential rotation
+- [x] Automated validation tests
+- [ ] Complete end-to-end integration testing
+- [ ] External library pilot testing
+- [ ] Public release
+- [ ] Supported on-premises deployment
 
 ## Publication and licensing
 
-This development preview was prepared from the supplied Greenburgh implementation.
-It is not yet licensed for public redistribution. The organization must approve
-publication and choose a license; review third-party attribution and dependencies
-before adding the license and making the repository public. See [LICENSE_PENDING.md](LICENSE_PENDING.md).
+This development preview was prepared from the original Greenburgh Public
+Library implementation.
+
+It is not yet licensed for public redistribution.
+
+Institutional approval, software ownership review, third-party attribution
+and dependency licensing must be addressed before public publication.
+
+See [LICENSE_PENDING.md](LICENSE_PENDING.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
+
+Never include real patron information, institutional credentials or
+private installation settings in a GitHub issue or pull request.
 
 ## Support
 
-See [troubleshooting](docs/troubleshooting.md), [contributing](CONTRIBUTING.md) and the
-[changelog](CHANGELOG.md). Never post secrets or real patron records in a GitHub issue.
+For installation and operational assistance, see the
+[troubleshooting guide](docs/troubleshooting.md).
+
+For version changes and development history, see the
+[changelog](CHANGELOG.md).
+
+---
+
+Originally developed at Greenburgh Public Library.
+
+LibCal and Springshare are associated with their respective owners.
+This project is an independent integration and is not affiliated with
+or endorsed by Springshare.
