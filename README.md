@@ -38,6 +38,12 @@ Tablets and incident reporting are entirely optional.
 
 The library-community model keeps qualifying library deployments free, including contractor-assisted installation. Commercial product integration of newly licensed material requires separate written permission. See [licensing](#license) and [commercial licensing](COMMERCIAL_LICENSING.md).
 
+### Dashboard preview
+
+![Staff dashboard showing example study rooms, current and upcoming reservations, overdue checkout and tablet action history](docs/screenshots/dashboard.jpg)
+
+*Screenshots throughout this README were captured from the application using a synthetic, read-only demonstration dataset. All displayed patron names, card numbers, booking identifiers, and message statuses are fictional. The tablet examples show the actual customization overlay on a simulated tablet host.*
+
 ### Ready to get started?
 
 1. [Download the repository](https://github.com/justinlib114/libcal-spaces-dashboard/archive/refs/heads/main.zip).
@@ -232,6 +238,10 @@ This allows staff to remind patrons that their reservation has ended without imm
 
 The overtime notification text can be customized to match institutional policies and procedures.
 
+![Tablet displaying a large red Reservation Ended reminder](docs/screenshots/tablet-overtime.jpg)
+
+*Example overtime reminder on an in-room tablet (simulated host).*
+
 ### Remote Tablet Messaging
 
 Authorized staff can send generic operational messages directly from the dashboard to an individual room's tablet.
@@ -259,6 +269,14 @@ An acknowledgment indicates that an acknowledgment request was successfully subm
 Only generic operational messages should be sent to tablets.
 
 Do not send patron names, library card numbers, disciplinary details, or other confidential information.
+
+![Staff tablet messaging dialog showing a preset message, recipient, notification preferences, and simulated acknowledgment status](docs/screenshots/staff-tablet-messaging.jpg)
+
+*Staff interface: select a room, compose a message, set its expiration, and monitor delivery or acknowledgment.*
+
+![Patron-facing tablet overlay displaying a message from library staff and an Acknowledge button](docs/screenshots/tablet-message.jpg)
+
+*Patron interface: the selected tablet displays the message and allows acknowledgment (simulated host).*
 
 ### How Tablet Communication Works
 
@@ -404,6 +422,10 @@ Depending on institutional privacy settings, reports may include:
 
 Patron information should only be included when institutionally approved and necessary for the reporting purpose.
 
+![Reservation-linked incident reporting form populated with a fictional booking, incident description, and action taken](docs/screenshots/reservation-incident.jpg)
+
+*Reservation-linked reporting example using a fictional booking and masked example library card number.*
+
 ### General Incident Reports
 
 Staff can also document an incident without linking it to a reservation.
@@ -413,6 +435,10 @@ This is useful for situations such as equipment damage or lost property discover
 Staff select the relevant space and provide the incident details.
 
 The authenticated staff member's identity is associated with the report.
+
+![General incident reporting form for an example room with no linked booking](docs/screenshots/general-incident.jpg)
+
+*General incident reporting example without an associated reservation.*
 
 ### How Incident Reports Are Delivered
 
@@ -567,6 +593,10 @@ Select the features you want to enable, including:
 - Tablet messaging.
 - Incident reporting.
 - Patron information display settings.
+
+![Offline installation wizard with optional tablet customization, overtime chimes, messaging, incident reporting and privacy preferences](docs/screenshots/installation-wizard.jpg)
+
+*The feature selection screen enables libraries to decide which integrations to configure. Optional features can be left disabled.*
 
 #### 4. Integrations
 
