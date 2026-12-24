@@ -42,7 +42,7 @@ The library-community model keeps qualifying library deployments free, including
 
 ![Staff dashboard showing example study rooms, current and upcoming reservations, overdue checkout and tablet action history](docs/screenshots/dashboard.jpg)
 
-*Screenshots throughout this README were captured from the application using a synthetic, read-only demonstration dataset. All displayed patron names, card numbers, booking identifiers, and message statuses are fictional. The tablet examples show the actual customization overlay on a simulated tablet host.*
+*The staff dashboard, installer, and incident email examples use fictional test data. The tablet screenshots render the actual Greenburgh Public Library tablet layout and customization with synthetic reservation times and simulated alerts. They illustrate one library’s implementation; other installations can use different wording, branding, and closing schedules. No live patron records, credentials, or actual incident emails are shown.*
 
 ### Ready to get started?
 
@@ -191,6 +191,15 @@ Staff can also select a date, manually refresh reservation information, access i
 
 When optional integrations are enabled, additional controls are displayed for overtime reminders, tablet messaging, and incident reporting.
 
+<details>
+<summary>View checkout-overdue indicators and tablet action history</summary>
+
+![Staff dashboard showing an overdue checkout and expanded daily chime and tablet message history](docs/screenshots/tablet-action-history.jpg)
+
+*The daily history distinguishes chimes and messages; counts record sends rather than confirmed acknowledgments.*
+
+</details>
+
 ## Optional Tablet Integration
 
 ### Physical In-Room Tablets
@@ -207,6 +216,10 @@ Each tablet remains assigned to its individual LibCal space, allowing staff to c
 
 This is particularly useful for enclosed study pods or rooms where staff may not be able to easily communicate with patrons from a service desk.
 
+![Greenburgh study pod tablet showing in-use status and the reservation time range](docs/screenshots/tablet-in-use.jpg)
+
+*Example of Greenburgh Public Library's customized in-room tablet display, using a fictional reservation.*
+
 ### Automatic Reservation Reminders
 
 The tablet can display visual reminders and play audible alerts as a reservation approaches its scheduled ending time.
@@ -220,6 +233,10 @@ The default warning intervals are:
 These intervals can be customized or disabled during installation.
 
 Automatic reminders encourage patrons to prepare to leave their reserved space on time, particularly when another patron has reserved the space immediately afterward.
+
+![Five-minute reservation warning displayed on the Greenburgh study pod tablet](docs/screenshots/tablet-reservation-warning.jpg)
+
+*Automatic five-minute warning with a visual prompt to wrap up; the warning intervals are configurable.*
 
 ### Staff-Triggered Overtime Chimes
 
@@ -240,7 +257,7 @@ The overtime notification text can be customized to match institutional policies
 
 ![Tablet displaying a large red Reservation Ended reminder](docs/screenshots/tablet-overtime.jpg)
 
-*Example overtime reminder on an in-room tablet (simulated host).*
+*Staff-triggered overtime reminder in Greenburgh's tablet customization. The message and return-key instructions are institution-specific.*
 
 ### Remote Tablet Messaging
 
@@ -276,7 +293,7 @@ Do not send patron names, library card numbers, disciplinary details, or other c
 
 ![Patron-facing tablet overlay displaying a message from library staff and an Acknowledge button](docs/screenshots/tablet-message.jpg)
 
-*Patron interface: the selected tablet displays the message and allows acknowledgment (simulated host).*
+*Patron interface: Greenburgh's customized tablet displays a generic staff message and an acknowledgment button.*
 
 ### How Tablet Communication Works
 
@@ -327,6 +344,10 @@ For example, a library may stop accepting study room reservations before the bui
 The tablet can display customized closing reminders that communicate these operational requirements to patrons.
 
 Closing reminders are optional and configurable independently of staff-triggered messages and overtime chimes.
+
+![Greenburgh tablet showing its final reservation ending at 8 PM, the second-floor closing at 8:15 PM, and library closing at 8:30 PM](docs/screenshots/tablet-closing-reminder.jpg)
+
+*Greenburgh's customized end-of-day reminder illustrates how room, floor, and building closing times can be communicated. The generalized installation wizard supports configurable end times and notice text.*
 
 ### Tablet Display Customization
 
@@ -468,6 +489,15 @@ The mailer is designed for email delivery rather than centralized incident stora
 
 This application does not maintain a central incident reporting database.
 
+<details>
+<summary>View a sample incident report email</summary>
+
+![Sample reservation-linked incident email showing a fictional reference, room, incident description, and action taken](docs/screenshots/incident-email.jpg)
+
+*Generated by the actual mailer in a test environment; no email was sent. Patron fields depend on the library's privacy settings.*
+
+</details>
+
 ### Incident Reporting Requirements
 
 - An institutionally approved Google account or Google Workspace sender account.
@@ -598,6 +628,17 @@ Select the features you want to enable, including:
 
 *The feature selection screen enables libraries to decide which integrations to configure. Optional features can be left disabled.*
 
+<details>
+<summary>View optional tablet and incident mailer configuration</summary>
+
+![Wizard tablet configuration with example item IDs, message presets, and warning intervals](docs/screenshots/installer-tablets.jpg)
+
+![Wizard incident mailer configuration with example recipients, categories, and masked shared secret](docs/screenshots/installer-mailer.jpg)
+
+*The wizard generates tablet customization and Apps Script settings from separate, institution-specific inputs.*
+
+</details>
+
 #### 4. Integrations
 
 Configure any selected optional integrations.
@@ -653,6 +694,15 @@ Render automatically generates a separate `SESSION_SECRET`.
 
 There is no need to manually enter each individual application environment variable when using the guided installation method.
 
+<details>
+<summary>View the final deployment and complete setup backup screen</summary>
+
+![Wizard deployment summary showing enabled integrations, private Render configuration, and complete setup backup controls](docs/screenshots/installer-deployment.jpg)
+
+*The final wizard step provides the deployment bundle and a separate complete setup backup. Credentials are not displayed.*
+
+</details>
+
 Render must have access to the selected GitHub repository. If you deploy from a private copy, grant the appropriate Render GitHub integration permissions.
 
 Review Render's current pricing, usage limits, and free instance restrictions before approving deployment.
@@ -681,6 +731,15 @@ After Render finishes deploying:
 If Render assigns a different hostname than the one entered in the wizard, update the Google OAuth redirect URI and regenerate the tablet customization using the same wizard configuration without rotating its credentials.
 
 Use synthetic reservations and test incident reports before connecting real patron records or enabling production write actions.
+
+<details>
+<summary>View example installation diagnostics</summary>
+
+![Authenticated diagnostics showing the application version, library time zone, discovered rooms, configured tablets and enabled features](docs/screenshots/diagnostics.jpg)
+
+*Installation diagnostics help staff verify the deployed configuration.*
+
+</details>
 
 Follow the [pilot acceptance checklist](docs/pilot-checklist.md) before using the application in a production library environment.
 
